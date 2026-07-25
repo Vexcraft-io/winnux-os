@@ -1,5 +1,9 @@
 # Winnux
 
+<p align="center">
+  <img src="assets/brand/logo/winnux-logo-primary.png" alt="Winnux" width="420">
+</p>
+
 **Den enklaste och tryggaste vägen från Windows till Linux.**
 
 Winnux är en Linuxdistribution för människor som vill lämna Windows utan att behöva bli Linuxadministratörer. Projektet fokuserar på hårdvarukompatibilitet, Windows-migrering, gaming, begripliga systeminställningar och säkra, återställningsbara uppdateringar.
@@ -11,6 +15,8 @@ Webbplats: [winnux.org](https://winnux.org)
 Winnux befinner sig i tidig utveckling och rekommenderas ännu inte för produktionsanvändning.
 
 Utvecklingsimages kan innehålla allvarliga fel. Testa endast i en virtuell maskin eller på separat testhårdvara och säkerhetskopiera alltid viktiga data.
+
+Den godkända omfattningen och de uttryckliga begränsningarna för den första versionen finns i [Winnux 0.1 Developer Preview Scope](docs/releases/VERSION-0.1-SCOPE.md).
 
 ## Produktmål
 
@@ -65,11 +71,15 @@ Arkitekturen är planerad och ska verifieras genom reproducerbara builds och QEM
 
 Läs före arbete:
 
-1. [AGENTS.md](AGENTS.md)
-2. [ARCHITECTURE.md](ARCHITECTURE.md)
-3. [CONTRIBUTING.md](CONTRIBUTING.md)
-4. [SECURITY.md](SECURITY.md)
-5. relevant ADR under `docs/adr/`
+1. [Winnux Product Blueprint](docs/product/PRODUCT-BLUEPRINT.md)
+2. [Winnux 0.1 Developer Preview Scope](docs/releases/VERSION-0.1-SCOPE.md)
+3. [AGENTS.md](AGENTS.md)
+4. [ARCHITECTURE.md](ARCHITECTURE.md)
+5. [CONTRIBUTING.md](CONTRIBUTING.md)
+6. [SECURITY.md](SECURITY.md)
+7. relevant ADR under `docs/adr/`
+
+Den visuella utgångspunkten dokumenteras i [Winnux Brand Asset Inventory](docs/brand/ASSET-INVENTORY.md), och användningen regleras av [Winnux Visual Asset Policy](assets/brand/ASSET-POLICY.md). Projektägaren har godkänt användning inom Winnux, men formell varumärkes-/likhetskontroll och teknisk verifiering återstår före offentlig release.
 
 Det första tekniska målet är en reproducerbar, osignerad Developer Preview som startar i QEMU. Det är inte samma sak som en publik stable-release.
 
