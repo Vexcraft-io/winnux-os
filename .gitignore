@@ -1,0 +1,27 @@
+# Editor and OS files
+*~
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build output
+build/
+dist/
+output/
+*.iso
+*.raw
+*.qcow2
+*.img
+
+# Local credentials and runtime state
+.env
+.env.*
+!.env.EXAMPLE
+*.key
+*.pem
+*.p12
+*.pfx
+.auth/
+.hermes/logs/
+.hermes/context/
