@@ -58,7 +58,7 @@ Arkitekturen är planerad och ska verifieras genom reproducerbara builds och QEM
 - **Winnux Gaming** — Steam, Proton och spelkompatibilitet.
 - **Winnux Store** — applikationsbutik.
 - **Winnux Repair** — diagnostik och återställning.
-- **Winnux Welcome** — första uppstarten.
+- **[Winnux Welcome](apps/winnux-welcome/README.md)** — första körbara språk- och regionvertikalen för första uppstarten.
 
 ## Repositorykarta
 

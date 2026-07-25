@@ -9,6 +9,7 @@ Thumbs.db
 build/
 dist/
 output/
+/.cache/
 *.iso
 *.raw
 *.qcow2
