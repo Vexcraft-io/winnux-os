@@ -1,0 +1,14 @@
+FROM quay.io/fedora/fedora-bootc@sha256:19a98766eb2c6ecc30aafd2d8fe1e0ae3b05f6030dca9d9c063a10df26792820
+
+LABEL org.opencontainers.image.title="Winnux Developer Preview" \
+      org.opencontainers.image.version="0.1" \
+      org.opencontainers.image.description="Minimal Winnux bootc image foundation; not a complete or boot-verified operating system" \
+      org.opencontainers.image.base.name="quay.io/fedora/fedora-bootc" \
+      org.opencontainers.image.base.digest="sha256:2162e41f1678b7ed289135354be661c3ef96712fcf6ff82a6e41682888dd6c7c" \
+      org.winnux.release-class="developer-preview" \
+      org.winnux.base.digest="sha256:19a98766eb2c6ecc30aafd2d8fe1e0ae3b05f6030dca9d9c063a10df26792820"
+
+COPY images/base/files/usr/lib/winnux-release /usr/lib/winnux-release
+
+RUN test "$(. /usr/lib/winnux-release; printf '%s' "$WINNUX_RELEASE_CLASS")" = "developer-preview" \
+    && bootc container lint

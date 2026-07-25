@@ -6,4 +6,13 @@ set(CMAKE_AUTOMOC ON)
 
 include(CTest)
 
+if(BUILD_TESTING)
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    add_test(
+        NAME winnux-image.definition
+        COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/image/test_image_definition.py
+    )
+endif()
+
 add_subdirectory(apps/winnux-welcome)
