@@ -4,72 +4,72 @@
   <img src="assets/brand/logo/winnux-logo-primary.png" alt="Winnux" width="420">
 </p>
 
-**Den enklaste och tryggaste vägen från Windows till Linux.**
+**The easiest and safest path from Windows to Linux.**
 
-Winnux är en Linuxdistribution för människor som vill lämna Windows utan att behöva bli Linuxadministratörer. Projektet fokuserar på hårdvarukompatibilitet, Windows-migrering, gaming, begripliga systeminställningar och säkra, återställningsbara uppdateringar.
+Winnux is a Linux distribution for people who want to leave Windows without having to become Linux administrators. The project focuses on hardware compatibility, Windows migration, gaming, understandable system settings, and safe, reversible updates.
 
-Webbplats: [winnux.org](https://winnux.org)
+Website: [winnux.org](https://winnux.org)
 
-## Projektstatus
+## Project status
 
-Winnux befinner sig i tidig utveckling och rekommenderas ännu inte för produktionsanvändning.
+Winnux is in early development and is not yet recommended for production use.
 
-Utvecklingsimages kan innehålla allvarliga fel. Testa endast i en virtuell maskin eller på separat testhårdvara och säkerhetskopiera alltid viktiga data.
+Development images may contain serious defects. Test only in a virtual machine or on separate test hardware, and always back up important data.
 
-Den godkända omfattningen och de uttryckliga begränsningarna för den första versionen finns i [Winnux 0.1 Developer Preview Scope](docs/releases/VERSION-0.1-SCOPE.md).
+The approved scope and explicit limitations for the first version are defined in [Winnux 0.1 Developer Preview Scope](docs/releases/VERSION-0.1-SCOPE.md).
 
-## Produktmål
+## Product goals
 
-Winnux ska göra det möjligt att utan terminalkunskaper:
+Winnux should make it possible, without terminal knowledge, to:
 
-- testa hårdvarukompatibilitet före installation,
-- installera bredvid eller i stället för Windows,
-- migrera dokument och vanliga användarinställningar,
-- välja rätt grafikdrivrutin,
-- installera program genom en gemensam appbutik,
-- köra verifierade Windowsprogram genom Winnux Bridge,
-- hantera Steam och Proton genom Winnux Gaming,
-- uppdatera systemet atomiskt,
-- återställa föregående fungerande systemversion,
-- diagnostisera och reparera vanliga problem.
+- test hardware compatibility before installation,
+- install alongside or instead of Windows,
+- migrate documents and common user settings,
+- select the correct graphics driver,
+- install applications through a unified app store,
+- run verified Windows applications through Winnux Bridge,
+- manage Steam and Proton through Winnux Gaming,
+- update the system atomically,
+- restore the previous working system version,
+- diagnose and repair common problems.
 
-## Teknisk grund
+## Technical foundation
 
-Den planerade plattformen omfattar:
+The planned platform includes:
 
-- en fastlåst stable- eller LTS-kärna från [`Vexcraft-io/winnux-kernel`](https://github.com/Vexcraft-io/winnux-kernel),
-- Fedora- och bootc-baserade systemimages,
-- KDE Plasma och Wayland,
-- Flatpak för skrivbordsapplikationer,
-- Mesa för AMD- och Intelgrafik,
-- separata images för lämpliga NVIDIA-drivrutiner,
-- fwupd och LVFS för stödd firmware,
-- Rustbaserade privilegierade systemtjänster,
-- QML och Kirigami för Winnux egna skrivbordsprogram.
+- a pinned stable or LTS kernel from [`Vexcraft-io/winnux-kernel`](https://github.com/Vexcraft-io/winnux-kernel),
+- Fedora- and bootc-based system images,
+- KDE Plasma and Wayland,
+- Flatpak for desktop applications,
+- Mesa for AMD and Intel graphics,
+- separate images for appropriate NVIDIA drivers,
+- fwupd and LVFS for supported firmware,
+- Rust-based privileged system services,
+- QML and Kirigami for Winnux's own desktop applications.
 
-Arkitekturen är planerad och ska verifieras genom reproducerbara builds och QEMU-test innan den betraktas som beslutad produktionsgrund.
+The architecture is planned and must be verified through reproducible builds and QEMU testing before it is considered the approved production foundation.
 
-## Winnux-komponenter
+## Winnux components
 
-- **Winnux Control** — gemensamma systeminställningar.
-- **Winnux Hardware** — drivrutiner, firmware och hårdvarustatus.
-- **Winnux Migrate** — migrering från Windows.
-- **Winnux Bridge** — verifierade Windowsapplikationer.
-- **Winnux Gaming** — Steam, Proton och spelkompatibilitet.
-- **Winnux Store** — applikationsbutik.
-- **Winnux Repair** — diagnostik och återställning.
-- **[Winnux Welcome](apps/winnux-welcome/README.md)** — första körbara språk- och regionvertikalen för första uppstarten.
+- **Winnux Control** — unified system settings.
+- **Winnux Hardware** — drivers, firmware, and hardware status.
+- **Winnux Migrate** — migration from Windows.
+- **Winnux Bridge** — verified Windows applications.
+- **Winnux Gaming** — Steam, Proton, and game compatibility.
+- **Winnux Store** — application store.
+- **Winnux Repair** — diagnostics and recovery.
+- **[Winnux Welcome](apps/winnux-welcome/README.md)** — the first executable vertical slice for language and region selection during initial setup.
 
-## Repositorykarta
+## Repository map
 
-- [`winnux-kernel`](https://github.com/Vexcraft-io/winnux-kernel) — kernel-upstream, konfiguration och patchhantering.
-- [`winnux-os`](https://github.com/Vexcraft-io/winnux-os) — systemimage, paket, policyer och uppdateringar.
-- [`winnux-agent-fleet`](https://github.com/Vexcraft-io/winnux-agent-fleet) — Hermes-profiler och agentorkestrering.
-- Framtida repositories för desktop, installerare, hårdvarudata, kompatibilitetsdata, infrastruktur och webbplats skapas när gränssnitten är definierade.
+- [`winnux-kernel`](https://github.com/Vexcraft-io/winnux-kernel) — kernel upstream, configuration, and patch management.
+- [`winnux-os`](https://github.com/Vexcraft-io/winnux-os) — system image, packages, policies, and updates.
+- [`winnux-agent-fleet`](https://github.com/Vexcraft-io/winnux-agent-fleet) — Hermes profiles and agent orchestration.
+- Future repositories for the desktop, installer, hardware data, compatibility data, infrastructure, and website will be created when the interfaces are defined.
 
-## Utveckling
+## Development
 
-Läs före arbete:
+Read before working:
 
 1. [Winnux Product Blueprint](docs/product/PRODUCT-BLUEPRINT.md)
 2. [Winnux 0.1 Developer Preview Scope](docs/releases/VERSION-0.1-SCOPE.md)
@@ -77,24 +77,24 @@ Läs före arbete:
 4. [ARCHITECTURE.md](ARCHITECTURE.md)
 5. [CONTRIBUTING.md](CONTRIBUTING.md)
 6. [SECURITY.md](SECURITY.md)
-7. relevant ADR under `docs/adr/`
+7. the relevant ADR under `docs/adr/`
 
-Den visuella utgångspunkten dokumenteras i [Winnux Brand Asset Inventory](docs/brand/ASSET-INVENTORY.md), och användningen regleras av [Winnux Visual Asset Policy](assets/brand/ASSET-POLICY.md). Projektägaren har godkänt användning inom Winnux, men formell varumärkes-/likhetskontroll och teknisk verifiering återstår före offentlig release.
+The visual baseline is documented in [Winnux Brand Asset Inventory](docs/brand/ASSET-INVENTORY.md), and its use is governed by [Winnux Visual Asset Policy](assets/brand/ASSET-POLICY.md). The project owner has approved use within Winnux, but formal trademark/similarity review and technical verification remain outstanding before public release.
 
-Det första tekniska målet är en reproducerbar, osignerad Developer Preview som startar i QEMU. Det är inte samma sak som en publik stable-release.
+The first technical goal is a reproducible, unsigned Developer Preview that boots in QEMU. This is not the same as a public stable release.
 
-## Hårdvarustöd
+## Hardware support
 
-Stödnivåerna är **Certified**, **Supported**, **Limited**, **Experimental**, **Unsupported** och **Unknown**. Att en Linuxdrivrutin existerar innebär inte att hårdvaran är Winnux-certifierad. Certified kräver dokumenterade tester på fysisk hårdvara.
+The support levels are **Certified**, **Supported**, **Limited**, **Experimental**, **Unsupported**, and **Unknown**. The existence of a Linux driver does not mean that the hardware is Winnux-certified. Certified status requires documented testing on physical hardware.
 
-## AI-assisterad utveckling
+## AI-assisted development
 
-AI-agenter används för forskning, implementation, testgenerering, dokumentation och granskning. AI-genererad kod är inte automatiskt betrodd kod. Agenter får inte direktändra skyddade produktionsgrenar, hantera signeringsnycklar, publicera stable-images eller slå samman sina egna pull requests.
+AI agents are used for research, implementation, test generation, documentation, and review. AI-generated code is not automatically trusted code. Agents may not directly modify protected production branches, handle signing keys, publish stable images, or merge their own pull requests.
 
-## Säkerhet
+## Security
 
-Publicera inte säkerhetskritiska sårbarheter i ett offentligt issue. Följ [SECURITY.md](SECURITY.md).
+Do not publish security-critical vulnerabilities in a public issue. Follow [SECURITY.md](SECURITY.md).
 
-## Licenser
+## Licenses
 
-Varje komponent ska ange sin licens. Kernelrelaterat material följer Linuxkärnans licens- och upstreamregler. Tredjepartsprogram och binära drivrutiner distribueras endast enligt respektive licensvillkor. Projektets licensval dokumenteras innan kod med ett nytt Winnux-upphovsrättsanspråk publiceras.
+Each component must state its license. Kernel-related material follows the Linux kernel's licensing and upstream rules. Third-party software and binary drivers are distributed only in accordance with their respective license terms. The project's license choices will be documented before any code carrying a new Winnux copyright claim is published.

@@ -1,24 +1,24 @@
 # Contributing to Winnux
 
-Winnux är i tidig bootstrap. Börja med ett avgränsat issue eller en godkänd etappspecifikation.
+Winnux is in the early bootstrap stage. Start with a scoped issue or an approved phase specification.
 
-## Arbetsflöde
+## Workflow
 
-1. Läs `README.md`, `AGENTS.md`, `ARCHITECTURE.md` och relevanta ADR:er.
-2. Skapa en branch med godkänt prefix.
-3. Gör en liten, sammanhängande förändring med tester och dokumentation.
-4. Kör repositoryts dokumenterade kvalitetskontroller.
-5. Öppna en pull request med risker, testbevis, rollbackplan och AI-redovisning.
-6. Vänta på oberoende granskning för säkerhets- eller leveranskritiska ändringar.
+1. Read `README.md`, `AGENTS.md`, `ARCHITECTURE.md`, and the relevant ADRs.
+2. Create a branch with an approved prefix.
+3. Make a small, cohesive change with tests and documentation.
+4. Run the repository's documented quality checks.
+5. Open a pull request with risks, test evidence, a rollback plan, and AI disclosure.
+6. Wait for independent review of security- or delivery-critical changes.
 
 ## Pull requests
 
-En PR ska inte dölja ej körda tester. Hårdvarupåståenden kräver enhet, testmiljö, resultat och datum. AI-assisterat arbete granskas enligt samma krav som annat arbete.
+A PR must not conceal tests that were not run. Hardware claims require the device, test environment, result, and date. AI-assisted work is reviewed under the same requirements as other work.
 
-## Commitmeddelanden
+## Commit messages
 
-Använd `typ(område): kort beskrivning`, exempelvis `docs(architecture): define repository boundaries`.
+Use `type(scope): short description`, for example `docs(architecture): define repository boundaries`.
 
 ## Developer Preview
 
-Kör images endast i QEMU eller på uttryckligt avsedd testhårdvara. Använd aldrig en utvecklingsinstallerare mot en disk med värdefull data.
+Run images only in QEMU or on explicitly designated test hardware. Never use a development installer on a disk containing valuable data.

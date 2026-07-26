@@ -2,172 +2,172 @@
 
 ## Status
 
-- **Beslut:** Godkänd produktomfattning
-- **Releaseklass:** Developer Preview
-- **Primärt mål:** x86-64 med UEFI i QEMU/KVM
-- **Primära språk:** engelska och svenska
+- **Decision:** Approved product scope
+- **Release class:** Developer Preview
+- **Primary target:** x86-64 with UEFI in QEMU/KVM
+- **Primary languages:** English and Swedish
 
-Detta dokument anger vad Winnux 0.1 ska innehålla, vad som uttryckligen ligger utanför versionen och vilka testbevis som krävs. En punkt är inte färdig enbart för att kod eller en skärm finns; relevant verifiering måste också passera.
+This document specifies what Winnux 0.1 must include, what is explicitly outside the release, and what test evidence is required. An item is not complete merely because code or a screen exists; the relevant verification must also pass.
 
-## Syfte
+## Purpose
 
-Winnux 0.1 ska bevisa att projektets tekniska och användarorienterade grund fungerar tillsammans:
+Winnux 0.1 must prove that the project's technical and user-oriented foundations work together:
 
-- reproducerbar och bootbar systemimage,
-- grafiskt Winnux-skrivbord,
-- lokaliserad första start,
-- grundläggande programmiljö,
-- atomisk uppdatering och rollback,
-- automatiska QEMU-testbevis.
+- reproducible and bootable system image,
+- graphical Winnux desktop,
+- localized first-run experience,
+- basic application environment,
+- atomic update and rollback,
+- automated QEMU test evidence.
 
-Versionen är inte avsedd att ersätta Windows på en vanlig användares huvuddator.
+The release is not intended to replace Windows on an ordinary user's primary computer.
 
-## Releasebegränsningar
+## Release limitations
 
-Winnux 0.1 är:
+Winnux 0.1 is:
 
-- en osignerad utvecklingsversion,
-- avsedd för QEMU/KVM och uttryckligt avsedd testhårdvara,
-- inte stable eller produktionsklar,
-- inte certifierad för någon fysisk konsumentdator,
-- inte godkänd för automatisk hantering av verkliga diskar eller Windowspartitioner.
+- an unsigned development release,
+- intended for QEMU/KVM and explicitly designated test hardware,
+- not stable or production-ready,
+- not certified for any physical consumer computer,
+- not approved for automatic handling of real disks or Windows partitions.
 
-Alla gränssnitt ska visa Developer Preview-status och kända begränsningar tydligt.
+All interfaces must clearly display Developer Preview status and known limitations.
 
-## Ingår i 0.1
+## Included in 0.1
 
-### 1. Bootbar systemgrund
+### 1. Bootable system foundation
 
-- Fedora-/bootc-baserad systemimage efter separat accepterat ADR,
-- fastlåsta bas- och komponentversioner,
-- x86-64 och UEFI som första mål,
-- automatisk boot i QEMU/KVM,
-- KDE Plasma på Wayland,
-- grafisk inloggning och startat skrivbord,
-- Winnux logotyp, systemikon och testad boot-splash,
-- sparade bygg-, boot- och smoke-testloggar.
+- a Fedora/bootc-based system image, contingent on separate acceptance of the relevant ADR,
+- pinned base and component versions,
+- x86-64 and UEFI as the first target,
+- automated boot in QEMU/KVM,
+- KDE Plasma on Wayland,
+- graphical login and a running desktop,
+- Winnux logo, system icon, and tested boot splash,
+- retained build, boot, and smoke-test logs.
 
-Ingen image eller komponent får beskrivas som fungerande innan motsvarande test har körts och dokumenterats.
+No image or component may be described as working before the corresponding test has been run and documented.
 
-### 2. Winnux standardskrivbord
+### 2. Winnux default desktop
 
-- en panel längst ned,
-- Winnux-meny och sökning till vänster,
-- fästa program och öppna fönster i panelen,
-- nätverk, ljud, batteri, notifieringar och klocka till höger,
-- egen Winnux-identitet utan att kopiera Microsofts visuella design,
-- avancerade Linuxfunktioner tillgängliga utan att dominera standardupplevelsen.
+- a panel along the bottom,
+- Winnux menu and search on the left,
+- pinned applications and open windows in the panel,
+- network, sound, battery, notifications, and clock on the right,
+- a distinct Winnux identity without copying Microsoft's visual design,
+- advanced Linux features available without dominating the default experience.
 
-### 3. Språk och region från första starten
+### 3. Language and region during initial setup
 
-- engelska som tekniskt källspråk,
-- fullständig svensk översättning för Winnux egna 0.1-ytor,
-- grafiskt språkval utan internetkrav,
-- språkbyte och kontrollerad fallback till engelska,
-- separata och begripliga val för språk, region och tangentbord,
-- lokaliserade datum, tider, siffror och måttenheter,
-- korrekt stöd för pluralformer,
-- arkitektur för höger-till-vänster-layout,
-- ett automatiskt testspråk som förlänger texter och avslöjar layoutfel,
-- automatisk kontroll mot oöversättbara hårdkodade UI-strängar.
+- English as the technical source language,
+- complete Swedish translation of Winnux's own 0.1 user interface,
+- graphical language selection with no internet requirement,
+- language switching and controlled fallback to English,
+- separate, understandable selections for language, region, and keyboard,
+- localized dates, times, numbers, and units of measurement,
+- correct support for plural forms,
+- architecture for right-to-left layout,
+- an automated pseudo-locale that expands strings and exposes layout defects,
+- automated checks for untranslatable hard-coded UI strings.
 
-Språk ska visas med sina egna namn och inte representeras av nationsflaggor. Ett språk får endast beskrivas som officiellt stött när den aktuella releasens översättning och layout har granskats.
+Languages must be shown by their own names and must not be represented by national flags. A language may be described as officially supported only when the current release's translation and layout have been reviewed.
 
 ### 4. Winnux Welcome 0.1
 
-Den första fungerande versionen ska omfatta:
+The first working version must include:
 
-- Winnux-identitet,
-- val av språk och region,
-- tydlig presentation av Winnux,
-- synlig Developer Preview-varning,
-- lokala integritetsval,
-- dokumenterad hjälp,
-- tydlig information om funktioner som ännu inte är verifierade.
+- Winnux identity,
+- language and region selection,
+- a clear presentation of Winnux,
+- a visible Developer Preview warning,
+- local privacy choices,
+- documented help,
+- clear information about features that have not yet been verified.
 
-Knappar eller statusindikatorer för ej implementerade funktioner får inte framställas som fungerande.
+Buttons or status indicators for unimplemented features must not be presented as working.
 
-### 5. Grundläggande programmiljö
+### 5. Basic application environment
 
-Den färdiga 0.1-imagen ska ha en enda tydlig standardlösning för:
+The completed 0.1 image must have a single clear default solution for:
 
-- webbläsning,
-- filhantering,
-- PDF-läsning,
-- bildvisning,
-- video och ljud,
-- enkel textredigering,
-- skärmbilder,
-- arkiv och ZIP-filer,
-- grafisk programinstallation.
+- web browsing,
+- file management,
+- PDF reading,
+- image viewing,
+- video and audio,
+- simple text editing,
+- screenshots,
+- archives and ZIP files,
+- graphical application installation.
 
-Kontorspaket får tas med när image-, dokumentformat- och uppdateringstester visar att det ryms inom 0.1 utan att försvaga exit gate. Exakta programval beslutas i ett separat beroende- och produktbeslut.
+An office suite may be included when image, document-format, and update tests show that it fits within 0.1 without weakening the exit gate. Exact application choices are decided in a separate dependency and product decision.
 
-### 6. Atomisk uppdatering och rollback
+### 6. Atomic update and rollback
 
-- en testdeployment kan uppdateras atomiskt,
-- föregående fungerande deployment bevaras,
-- rollback kan initieras och verifieras i QEMU,
-- personliga testfiler överlever uppdatering och rollback,
-- misslyckad uppdatering ger begriplig status och dokumenterat recoveryflöde.
+- a test deployment can be updated atomically,
+- the previous working deployment is retained,
+- rollback can be initiated and verified in QEMU,
+- personal test files survive update and rollback,
+- a failed update produces understandable status information and a documented recovery flow.
 
-## Ingår inte i 0.1
+## Not included in 0.1
 
-- installation på en vanlig användares verkliga disk,
-- automatisk partitionering,
-- dual-boot mot en verklig Windowsinstallation,
-- migrering av verkliga personliga filer,
-- skrivning till verkliga Windows- eller BitLockerpartitioner,
-- fullständig Winnux Switch Check,
-- produktionslöften för Adobe, Microsoft Office, AutoCAD eller andra proprietära program,
-- generell Windowsprogramkompatibilitet,
-- fullständig spel- eller anti-cheatdatabas,
-- NVIDIA-certifiering,
-- Secure Boot- eller produktionssignering,
-- stable-release eller rekommendation för daglig produktionsanvändning,
-- bred fysisk hårdvarusupport,
-- påstående om fullständig översättning till andra språk än de granskade 0.1-språken,
-- obligatoriskt Winnux-konto, molnuppladdning eller telemetri.
+- installation on an ordinary user's real disk,
+- automatic partitioning,
+- dual boot with a real Windows installation,
+- migration of real personal files,
+- writing to real Windows or BitLocker partitions,
+- complete Winnux Switch Check,
+- production claims for Adobe, Microsoft Office, AutoCAD, or other proprietary applications,
+- general Windows application compatibility,
+- complete game or anti-cheat database,
+- NVIDIA certification,
+- Secure Boot or production signing,
+- stable release or recommendation for daily production use,
+- broad physical hardware support,
+- any claim of complete translation into languages other than the reviewed 0.1 languages,
+- mandatory Winnux account, cloud upload, or telemetry.
 
-Utelämnade funktioner får dokumenteras och designas, men ska inte visas som färdiga i imagen.
+Omitted features may be documented and designed, but must not be shown as complete in the image.
 
-## Lokaliseringsmodell
+## Localization model
 
-Winnux egna QML-/Kirigami-applikationer använder KDE:s etablerade lokaliseringsverktyg och översättningskataloger. All användartext ska gå genom översättningssystemet. Datum, tid, siffror och pluraler ska använda lokaldata i stället för manuellt formaterade strängar.
+Winnux's own QML/Kirigami applications use KDE's established localization tools and translation catalogs. All user-facing text must pass through the translation system. Dates, times, numbers, and plurals must use locale data rather than manually formatted strings.
 
-KDE-, Qt- och Fedora-komponenternas befintliga översättningar återanvänds. Winnux får inte skapa egna dubbletter av upstreamtexter utan dokumenterat behov.
+Existing translations from KDE, Qt, and Fedora are reused. Winnux must not create its own duplicates of upstream text without a documented need.
 
-Efter 0.1 prioriteras fler språk efter tillgängliga mänskliga översättare, målgrupp och testkapacitet. Maskinöversättning kan vara arbetsunderlag men räknas inte som granskad releaseöversättning.
+After 0.1, additional languages are prioritized according to available human translators, target audience, and test capacity. Machine translation may serve as working material but does not count as a reviewed release translation.
 
-## Obligatorisk verifiering
+## Mandatory verification
 
-Före 0.1-exit ska dokumenterade testkörningar visa att:
+Before the 0.1 exit, documented test runs must show that:
 
-1. imagen byggs från fastlåsta indata,
-2. imagen startar med UEFI i QEMU/KVM,
-3. grafisk inloggning visas,
-4. KDE-skrivbordet startar med beslutad standardlayout,
-5. Winnux Welcome startar utan terminal,
-6. engelska och svenska kan väljas och återställas,
-7. fallback, pluralformer och förlängda teststrängar fungerar,
-8. grundläggande QEMU-nätverk fungerar,
-9. en atomisk testuppdatering kan installeras,
-10. rollback återställer föregående deployment,
-11. personliga testfiler överlever update och rollback,
-12. inga credentials, privata nycklar eller produktionssigneringsdata finns i källor eller artefakter,
-13. kända begränsningar och ej genomförda tester är dokumenterade.
+1. the image is built from pinned inputs,
+2. the image boots with UEFI in QEMU/KVM,
+3. the graphical login is displayed,
+4. the KDE desktop starts with the approved default layout,
+5. Winnux Welcome starts without requiring a terminal,
+6. English and Swedish can be selected and restored,
+7. fallback, plural forms, and lengthened test strings work,
+8. basic QEMU networking works,
+9. an atomic test update can be installed,
+10. rollback restores the previous deployment,
+11. personal test files survive update and rollback,
+12. no credentials, private keys, or production signing data exist in sources or artifacts,
+13. known limitations and tests not performed are documented.
 
-Tester i QEMU är inte bevis för stöd på fysisk hårdvara.
+Tests in QEMU are not evidence of support on physical hardware.
 
 ## Exit gate
 
-Winnux 0.1 är klart först när:
+Winnux 0.1 is complete only when:
 
-- alla obligatoriska verifieringar ovan har passerat,
-- reproducerbarhetskravet är definierat och uppmätt,
-- relevanta ADR:er är accepterade,
-- säkerhets-, data- och rollbackrisker är dokumenterade,
-- svenska och engelska 0.1-ytor har mänskligt granskats,
-- en oberoende auditor har granskat leveransen,
-- en människa har godkänt releasen,
-- releasen publiceras och märks enbart som Developer Preview.
+- all mandatory verifications above have passed,
+- the reproducibility requirement has been defined and measured,
+- relevant ADRs have been accepted,
+- security, data, and rollback risks have been documented,
+- the Swedish and English 0.1 user interfaces have undergone human review,
+- an independent auditor has reviewed the deliverable,
+- a human has approved the release,
+- the release is published and labeled only as Developer Preview.
