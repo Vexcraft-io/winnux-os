@@ -101,14 +101,12 @@ The completed 0.1 image must have a single clear default solution for:
 - archives and ZIP files,
 - graphical application installation.
 
-Desktop GUI applications are distributed as Flatpaks from the Flathub
-repository, as decided in [ADR 0003](../adr/0003-flatpak-flathub-app-distribution.md).
-The base image ships the Flatpak runtime infrastructure and the Flathub
-remote. For 0.1, **KDE Plasma Discover with the Flatpak backend** fulfils
-the "graphical application installation" requirement: it is already part of
-the KDE Plasma desktop and provides a graphical install, update, and remove
-experience without terminal use. A dedicated Winnux Store is a later product
-investment and is not part of 0.1.
+The proposed Flatpak, Flathub, and Plasma Discover distribution model is
+documented in [ADR 0003](../adr/0003-flatpak-flathub-app-distribution.md).
+It is not a binding 0.1 decision until that ADR has passed independent and
+human review. The implementation must not begin by treating the proposal as
+accepted. A dedicated Winnux Store remains a later product investment and is
+not part of 0.1.
 
 An office suite may be included when image, document-format, and update
 tests show that it fits within 0.1 without weakening the exit gate. Exact

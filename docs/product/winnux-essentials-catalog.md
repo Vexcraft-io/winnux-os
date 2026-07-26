@@ -4,12 +4,18 @@
 
 - **Type:** Curation input and design document
 - **Decision basis:** [ADR 0003 — Flatpak and Flathub as the primary desktop application distribution model](../adr/0003-flatpak-flathub-app-distribution.md)
+- **Catalog snapshot:** 2026-07-26
 
 This catalog lists applications that Winnux recommends to former Windows
 users, organized by category. It is **curation input for the future Winnux
 Store**, not evidence that an application works on Winnux. An application's
 status may be claimed as working only when supported by documented test
 results on a Winnux image.
+
+The names and Flatpak IDs below were imported from an unmerged design draft.
+They have not been refreshed against Flathub, and their current availability,
+publisher-verification state, branch, permissions, licensing, or functionality
+is not a verified fact in this repository.
 
 ## Purpose
 
@@ -25,7 +31,7 @@ The catalog serves three goals:
 ## Compatibility status model
 
 Each entry uses the status model from
-[PRODUCT-BLUEPRINT.md §2 — Linux applications first]:
+the [product blueprint](PRODUCT-BLUEPRINT.md):
 
 | Status | Meaning |
 |--------|---------|
@@ -37,6 +43,23 @@ Each entry uses the status model from
 
 Status entries marked **unverified** have not been tested on a Winnux image.
 Status may be upgraded to **verified** only with documented test evidence.
+
+The compatibility label describes the proposed user-facing relationship to an
+application; it does not describe repository trust. Before Winnux recommends
+an entry, its curation record must separately contain:
+
+- the canonical Flatpak ID, stable branch, architecture, and tested commit;
+- the Flathub publisher-verification state and upstream relationship;
+- license and redistribution notes without inferring rights from availability;
+- static permissions, runtime, and important portal or override requirements;
+- network, account, codec, device, and proprietary-service dependencies;
+- the test environment, date, result, limitations, and evidence link;
+- the reviewer decision and an expiry or revalidation trigger.
+
+Winnux prefers a Flathub-verified publisher. An unverified or
+community-maintained package is not automatically rejected, but it cannot be
+recommended until a human approves a documented exception and its additional
+risk.
 
 ## Categories
 
@@ -67,7 +90,7 @@ Status may be upgraded to **verified** only with documented test evidence.
 
 | Application | Flatpak ID | Status | Notes |
 |-------------|------------|--------|-------|
-| Firefox | `org.mozilla.firefox` | Linux version available (unverified) | Also a candidate for the 0.1 default browser (see VERSION-0.1-SCOPE §5). |
+| Firefox | `org.mozilla.firefox` | Linux version available (unverified) | Candidate for the separately decided 0.1 default browser. |
 | Google Chrome | `com.google.Chrome` | Linux version available (unverified) | Familiar to many Windows users. |
 | Brave | `com.brave.Browser` | Linux version available (unverified) | |
 
@@ -84,7 +107,7 @@ Status may be upgraded to **verified** only with documented test evidence.
 
 | Application | Flatpak ID | Status | Notes |
 |-------------|------------|--------|-------|
-| LibreOffice | `org.libreoffice.LibreOffice` | Linux version available (unverified) | Office suite candidate for 0.1 (see VERSION-0.1-SCOPE §5). |
+| LibreOffice | `org.libreoffice.LibreOffice` | Linux version available (unverified) | Candidate for the separately decided 0.1 office-suite scope. |
 | OnlyOffice | `org.onlyoffice.desktopeditors` | Linux version available (unverified) | Office suite; strong MS Office format compatibility. |
 | Thunderbird | `org.mozilla.Thunderbird` | Linux version available (unverified) | Email client. |
 
@@ -96,11 +119,12 @@ Status may be upgraded to **verified** only with documented test evidence.
 | Bottles | `com.usebottles.bottles` | Linux version available (unverified) | Windows application compatibility frontend; Winnux Bridge will integrate this concept later. |
 | KeePassXC | `org.keepassxc.KeePassXC` | Linux version available (unverified) | Password manager. |
 
-## Windows-familiar applications with no native Linux version
+## Candidate alternatives for Windows-only workflows
 
-The following are commonly requested by Windows users but have no native
-Linux Flatpak. Their status must be communicated honestly to the user per
-the PRODUCT-BLUEPRINT status model.
+The draft identified the following commonly requested workflows. These rows
+are product-research hypotheses, not current compatibility findings. Before
+publication, research must verify the vendor's current Linux support and the
+named alternative's relevant document or workflow coverage.
 
 | Application | Status | Recommendation |
 |-------------|--------|----------------|
@@ -124,6 +148,14 @@ the following must be documented:
 
 Verified results are recorded alongside the entry or in a linked test
 report. QEMU results are not evidence of support on physical hardware.
+Tests that require an account use an explicitly approved disposable test
+account and non-personal fixtures. Credentials are never stored in the
+repository, logs, screenshots, or image.
+
+Availability, installation, and launch are separate results. A successful
+launch does not verify codecs, hardware acceleration, peripherals, protected
+media, anti-cheat, proprietary formats, accessibility, privacy behavior, or
+the complete application workflow.
 
 ## Maintenance
 
