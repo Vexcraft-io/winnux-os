@@ -9,7 +9,10 @@ Winnux is in the early bootstrap stage. Start with a scoped issue or an approved
 3. Make a small, cohesive change with tests and documentation.
 4. Run the repository's documented quality checks.
 5. Open a pull request with risks, test evidence, a rollback plan, and AI disclosure.
-6. Wait for independent review of security- or delivery-critical changes.
+6. Wait for independent human review of security- or delivery-critical changes
+   when another qualified human reviewer is available. During the documented
+   solo-founder bootstrap period, the sole human owner must explicitly review
+   and authorize the exact pull request instead.
 
 ## Pull requests
 

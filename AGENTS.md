@@ -22,7 +22,11 @@ Verified facts, conclusions, and assumptions must be clearly labeled. Do not cla
 - A pull request must solve one clearly scoped problem.
 - Do not mix refactoring and behavioral changes without explicit justification.
 - Do not force-push shared branches.
-- The creator of a pull request may not be the sole person to approve and merge it.
+- Pull requests require independent human approval when the organization has
+  two or more active human members. During the documented solo-founder
+  bootstrap period, the sole human owner may explicitly authorize a merge
+  after reviewing the diff and test evidence. An agent may execute that merge
+  only after the owner's explicit instruction and may never infer approval.
 - Changes critical to the kernel, installer, boot process, storage, update system, or security require human approval.
 
 Commit messages use `type(scope): short description`, with the types `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `security`, or `revert`.
@@ -51,7 +55,9 @@ Agents must never independently:
 - enable telemetry,
 - rotate or print secrets,
 - run unknown code with production secrets,
-- merge their own pull requests.
+- merge their own pull requests on their own initiative. During the documented
+  solo-founder bootstrap period, an agent may execute a merge only after the
+  sole human owner explicitly authorizes that exact pull request.
 
 Destructive disk and installer tests are run only on explicitly isolated virtual disks or in a designated physical test environment.
 
