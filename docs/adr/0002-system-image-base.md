@@ -1,86 +1,86 @@
-# ADR 0002: Fedora bootc som första systemimagegrund
+# ADR 0002: Fedora bootc as the initial system image foundation
 
 - **Status:** Proposed
-- **Datum:** 2026-07-25
-- **Beslutsområde:** Systemimage för Winnux 0.1 Developer Preview
+- **Date:** 2026-07-25
+- **Decision area:** System image for Winnux 0.1 Developer Preview
 
-## Kontext
+## Context
 
-Winnux 0.1 ska bevisa en reproducerbar, atomiskt uppdaterbar och bootbar systemgrund för x86-64 med UEFI i QEMU/KVM. Roadmapen anger Fedora/bootc som planerad riktning, men arkitekturen kräver ett tracer-bullet-test innan den kan accepteras som produktionsgrund.
+Winnux 0.1 must prove a reproducible, atomically updatable, and bootable system foundation for x86-64 with UEFI in QEMU/KVM. The roadmap identifies Fedora/bootc as the planned direction, but the architecture requires a tracer-bullet test before it can be accepted as the production foundation.
 
-Den första imagevertikalen får inte innehålla en installerare, partitionera diskar, skriva till Windowsvolymer eller beskrivas som bootbar innan en verklig QEMU-boot har verifierats.
+The first image vertical must not contain an installer, partition disks, write to Windows volumes, or be described as bootable before an actual QEMU boot has been verified.
 
-## Föreslaget beslut
+## Proposed decision
 
-Använd Fedora 44 bootc för den första isolerade imagevertikalen, låst till:
+Use Fedora 44 bootc for the first isolated image vertical, pinned to:
 
 `quay.io/fedora/fedora-bootc@sha256:19a98766eb2c6ecc30aafd2d8fe1e0ae3b05f6030dca9d9c063a10df26792820`
 
-Den låsta digesten är ett OCI-index. Registryinspektion den 2026-07-25 valde amd64-manifestet `sha256:2162e41f1678b7ed289135354be661c3ef96712fcf6ff82a6e41682888dd6c7c` och visade Fedora-imageversion `44.20260725.0`, bootc `1.16.4` och kernelpaket `7.1.4-204.fc44.x86_64`. Dessa observationer är inventering, inte ett separat beslut om Winnux slutliga kernelbaseline.
+The pinned digest is an OCI index. Registry inspection on 2026-07-25 selected the amd64 manifest `sha256:2162e41f1678b7ed289135354be661c3ef96712fcf6ff82a6e41682888dd6c7c` and reported Fedora image version `44.20260725.0`, bootc `1.16.4`, and kernel package `7.1.4-204.fc44.x86_64`. These observations are inventory, not a separate decision about the final Winnux kernel baseline.
 
-Den initiala Winnux-identiteten lagras i `/usr/lib/winnux-release` och OCI-labels. Fedora `/usr/lib/os-release` lämnas oförändrad under tracer-bullet-fasen för att inte riskera DNF:s releaseidentifiering eller felaktigt antyda att en komplett distribution redan finns.
+The initial Winnux identity is stored in `/usr/lib/winnux-release` and OCI labels. Fedora `/usr/lib/os-release` remains unchanged during the tracer-bullet phase to avoid disrupting DNF release identification or incorrectly implying that a complete distribution already exists.
 
-Standardlabeln `org.opencontainers.image.base.digest` anger det valda amd64-manifestet som delar baslagren. Den separata Winnux-labeln `org.winnux.base.digest` anger OCI-indexdigesten som användes som låst build-input.
+The standard `org.opencontainers.image.base.digest` label records the selected amd64 manifest that shares the base layers. The separate `org.winnux.base.digest` label records the OCI index digest used as the pinned build input.
 
-Imagebygget ska:
+The image build must:
 
-- använda digest, aldrig flytande tagg,
-- välja `linux/amd64` explicit vid bygget,
-- undvika generellt `dnf update` eller `dnf upgrade`,
-- köra `bootc container lint`,
-- kunna verifieras som vanlig OCI-container,
-- tydligt märkas Developer Preview,
-- sakna installerar- och diskoperationslogik.
+- use a digest, never a floating tag,
+- select `linux/amd64` explicitly during the build,
+- avoid general `dnf update` or `dnf upgrade` operations,
+- run `bootc container lint`,
+- support verification as a regular OCI container,
+- be clearly marked as a Developer Preview,
+- contain no installer or disk-operation logic.
 
-## Alternativ
+## Alternatives
 
-### Fedora Atomic Desktop som direkt bas
+### Fedora Atomic Desktop as the direct base
 
-Ger mer färdig KDE-funktion men gör första felsökningen och reproducerbarhetsanalysen större. Avvisas för den minimala tracer bullet-en.
+This would provide more ready-made KDE functionality but would increase the scope of initial debugging and reproducibility analysis. Rejected for the minimal tracer bullet.
 
-### Egen image från scratch
+### Custom image built from scratch
 
-Ger maximal kontroll men kräver att projektet omedelbart äger kernel-, bootloader-, initramfs- och paketkompositionskedjan. Avvisas tills bootc-flödet är verifierat.
+This would provide maximum control but would immediately require the project to own the kernel, bootloader, initramfs, and package-composition chain. Rejected until the bootc workflow has been verified.
 
-### Traditionell ISO-/paketbaserad image
+### Traditional ISO- or package-based image
 
-Är välkänt men motsvarar inte den beslutade atomiska update-/rollbackmodellen. Avvisas som primär 0.1-grund.
+This approach is well understood but does not match the selected atomic update and rollback model. Rejected as the primary 0.1 foundation.
 
-## Konsekvenser
+## Consequences
 
-### Positiva
+### Positive
 
-- OCI-verktyg kan användas för byggning och transport.
-- Basen kan låsas med digest.
-- bootc tillhandahåller en väg mot atomiska uppdateringar och rollback.
-- Den minimala vertikalen kan byggas rootless utan verkliga diskoperationer.
+- OCI tools can be used for building and transport.
+- The base can be pinned by digest.
+- bootc provides a path toward atomic updates and rollback.
+- The minimal vertical can be built rootless without real disk operations.
 
-### Negativa och risker
+### Drawbacks and risks
 
-- En digestlåst bas räcker inte ensam för full reproducerbarhet när senare DNF-paket läggs till från föränderliga repositories.
-- Fedora 44 har en begränsad supportperiod och kräver ett senare releasekadensbeslut.
-- Containerlint bevisar inte UEFI-boot, grafisk inloggning, update eller rollback.
-- En framtida ändring av `os-release` måste testas mot DNF, bootc och supportverktyg.
+- A digest-pinned base alone does not provide full reproducibility once later DNF packages are added from mutable repositories.
+- Fedora 44 has a limited support period and requires a later release-cadence decision.
+- Container lint does not prove UEFI boot, graphical login, update, or rollback.
+- Any future `os-release` change must be tested against DNF, bootc, and support tooling.
 
-## Säkerhets- och dataskyddspåverkan
+## Security and data-protection impact
 
-Denna vertikal bygger endast en OCI-image. Den kör inte `bootc install`, partitioneringsverktyg eller skrivning till blockenheter. Framtida QEMU-installationstester får endast använda uttryckligt skapade virtuella testdiskar.
+This vertical only builds an OCI image. It does not run `bootc install`, use partitioning tools, or write to block devices. Future QEMU installation tests may use only explicitly created virtual test disks.
 
-## Underhåll
+## Maintenance
 
-Basdigest, observerad Fedora-imageversion och verifieringsresultat ska uppdateras tillsammans. Ett basbyte kräver ny lint, metadataanalys och QEMU-verifiering. Winnux kernelbaseline beslutas separat och får inte härledas enbart från den kernel som råkar finnas i denna Fedora-build.
+The base digest, observed Fedora image version, and verification results must be updated together. Changing the base requires new lint, metadata analysis, and QEMU verification. The Winnux kernel baseline is decided separately and must not be inferred solely from the kernel that happens to be present in this Fedora build.
 
-## Verifieringsstatus
+## Verification status
 
-Före eventuell statusändring till Accepted krävs minst:
+Before this ADR can move to Accepted, at least the following are required:
 
-1. rootless OCI-build från den låsta basen,
-2. godkänd statisk imagepolicy,
+1. a rootless OCI build from the pinned base,
+2. an approved static image policy,
 3. `bootc container lint`,
-4. verifierad Winnux release-metadata,
-5. automatisk x86-64 UEFI-boot i QEMU/KVM,
-6. dokumenterade bootloggar och begränsningar.
+4. verified Winnux release metadata,
+5. automated x86-64 UEFI boot in QEMU/KVM,
+6. documented boot logs and limitations.
 
-Vid detta ADR:s skapande är OCI-basens lint verifierad, men **ingen QEMU-boot**, grafisk inloggning, update eller rollback har genomförts för Winnux-imagen.
+At the time this ADR was created, OCI base lint had been verified, but **no QEMU boot**, graphical login, update, or rollback had been completed for the Winnux image.
 
-Två rootless `--no-cache`-byggen för `linux/amd64` med fast epoch verifierades den 2026-07-25. De gav identiskt image-ID `281e6a3a2160c0c5a74526d1ca9fe37c05b2b304e033465b539aecf31a057f24`, identiska RootFS-lager och identisk created-metadata. Detta bevis gäller den minimala vertikalen utan extra DNF-paket; reproducerbarheten måste mätas om när paket eller fler artefakter läggs till.
+Two rootless `--no-cache` builds for `linux/amd64` with a fixed epoch were verified on 2026-07-25. They produced the same image ID `281e6a3a2160c0c5a74526d1ca9fe37c05b2b304e033465b539aecf31a057f24`, identical RootFS layers, and identical created metadata. This evidence applies to the minimal vertical without additional DNF packages. Reproducibility must be measured again when packages or other artifacts are added.

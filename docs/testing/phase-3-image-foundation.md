@@ -1,89 +1,89 @@
 # Phase 3 image foundation — test evidence
 
-- **Datum:** 2026-07-25
+- **Date:** 2026-07-25
 - **Branch:** `feature/phase-3-image-foundation`
-- **Bas:** PR #2-commit `00346b5cbbad8e8a34b38f636a9e07f46de27cd6`
-- **Omfattning:** minimal Fedora/bootc OCI-image, inte en färdig OS-image
+- **Base:** PR #2 commit `00346b5cbbad8e8a34b38f636a9e07f46de27cd6`
+- **Scope:** minimal Fedora/bootc OCI image, not a complete operating-system image
 
-## Verifierade resultat
+## Verified results
 
-### Basimage
+### Base image
 
-Registryinspektion av:
+Registry inspection of:
 
 `quay.io/fedora/fedora-bootc@sha256:19a98766eb2c6ecc30aafd2d8fe1e0ae3b05f6030dca9d9c063a10df26792820`
 
-visade:
+reported:
 
-- arkitektur: `amd64`,
-- amd64-manifest: `sha256:2162e41f1678b7ed289135354be661c3ef96712fcf6ff82a6e41682888dd6c7c`,
-- OCI-version: `44.20260725.0`,
+- architecture: `amd64`,
+- amd64 manifest: `sha256:2162e41f1678b7ed289135354be661c3ef96712fcf6ff82a6e41682888dd6c7c`,
+- OCI version: `44.20260725.0`,
 - bootc: `1.16.4`,
-- observerat kernelpaket: `7.1.4-204.fc44.x86_64`,
+- observed kernel package: `7.1.4-204.fc44.x86_64`,
 - `containers.bootc=1`,
 - `ostree.bootable=true`.
 
-OCI-standardlabeln för basdigest använder amd64-manifestet. Winnux-labeln för den låsta build-inputen använder indexdigesten ovan.
+The standard OCI base-digest label uses the amd64 manifest. The Winnux label for the pinned build input uses the OCI index digest above.
 
-Basens `bootc container lint` rapporterade 13 passerade och 1 hoppad kontroll.
+The base image's `bootc container lint` reported 13 passed and 1 skipped check.
 
-### Winnux OCI-image
+### Winnux OCI image
 
-`scripts/build-base-image.sh` byggde `localhost/winnux-base:0.1-dev` rootless och verifierade:
+`scripts/build-base-image.sh` built `localhost/winnux-base:0.1-dev` rootless and verified:
 
-- arkitektur `amd64`,
-- Winnux-release `0.1`,
-- releaseklass `developer-preview`,
-- Fedora 44 `os-release` oförändrad,
-- exakt basdigest i OCI-label,
-- `bootc container lint` passerad.
+- `amd64` architecture,
+- Winnux release `0.1`,
+- release class `developer-preview`,
+- unchanged Fedora 44 `os-release`,
+- exact base digests in the OCI labels,
+- passing `bootc container lint`.
 
-### Reproducerbarhet
+### Reproducibility
 
-`scripts/check-image-reproducibility.sh` körde två separata `--no-cache`-byggen med fast source date epoch och omskrivna lagertimestamps. En separat inspektionssnapshot sparades omedelbart efter respektive bygge för att senare taggändringar inte skulle kunna skriva över beviset.
+`scripts/check-image-reproducibility.sh` ran two independent `--no-cache` builds with a fixed source date epoch and rewritten layer timestamps. An independent inspection snapshot was saved immediately after each build so that later tag mutation could not overwrite the evidence.
 
-Resultat:
+Results:
 
-- identiskt image-ID: `281e6a3a2160c0c5a74526d1ca9fe37c05b2b304e033465b539aecf31a057f24`,
-- identiska RootFS-lager,
-- identisk created-metadata.
+- identical image ID: `281e6a3a2160c0c5a74526d1ca9fe37c05b2b304e033465b539aecf31a057f24`,
+- identical RootFS layers,
+- identical created metadata.
 
-Detta bevis gäller endast den minimala imagen utan ytterligare DNF-paket.
+This evidence applies only to the minimal image without additional DNF packages.
 
-### Regressionstest
+### Regression tests
 
-En ren builderkörning gav:
+A clean builder run produced:
 
-- 71/71 Welcome-byggsteg,
-- 14/14 CTest inklusive `winnux-image.definition`,
-- C++-flaggor `-Wall -Wextra -Wpedantic -Werror`,
-- produktionsbyggnad med `BUILD_TESTING=OFF`.
+- 71/71 Welcome build steps,
+- 14/14 CTest tests, including `winnux-image.definition`,
+- C++ flags `-Wall -Wextra -Wpedantic -Werror`,
+- a production build with `BUILD_TESTING=OFF`.
 
-Image-definitionstestet omfattar tolv kontrakt, däribland explicit `linux/amd64`, standardiserad OCI-basproveniens, fail-closed-beteende för malformed metadata och optimerad Python samt avvisning av identiska reproducerbarhetsreferenser före bygge.
+The image-definition suite contains thirteen contracts, including explicit `linux/amd64`, standardized OCI base provenance, fail-closed behavior for malformed metadata and optimized Python, rejection of identical reproducibility references before building, and an English-only check for the phase 3 technical documentation.
 
-## QEMU-försök och blockerare
+## QEMU attempts and blockers
 
-Värden hade `/dev/kvm` men saknade QEMU och virtiofsd. Sudo var inte tillgängligt utan lösenordsdialog.
+The host had `/dev/kvm` but lacked QEMU and virtiofsd. Sudo was not available without a password dialog.
 
-Det officiella `bcvk` 0.18.0-arkivet hämtades och dess publicerade SHA-256 verifierades. QEMU 10.2.2, virtiofsd 1.14.0 och OVMF extraherades tillfälligt från Fedora 44-RPM:er under `/tmp` utan installation i värdsystemet. Verktygsbinärerna kunde startas i ett unprivilegierat bubblewrap-namespace.
+The official `bcvk` 0.18.0 archive was downloaded and its published SHA-256 was verified. QEMU 10.2.2, virtiofsd 1.14.0, and OVMF were temporarily extracted from Fedora 44 RPMs under `/tmp` without installation on the host. The tool binaries started successfully inside an unprivileged Bubblewrap namespace.
 
-bcvk kunde däremot inte slutföra sin Podman-setup med den tillfälliga namespace-lösningen eftersom Podman behövde skriva till `/run/user/1000/libpod`. Försöket stoppades innan VM-start. Alla temporära verktyg och testcontainers raderades.
+However, bcvk could not complete its Podman setup with the temporary namespace because Podman needed write access to `/run/user/1000/libpod`. The attempt stopped before VM startup. All temporary tools and test containers were removed.
 
-Detta räknas **inte** som QEMU-boot eller UEFI-verifiering.
+This does **not** count as QEMU boot or UEFI verification.
 
-## Ej genomfört
+## Not performed
 
-- QEMU/KVM-boot,
-- UEFI/OVMF-boot,
-- grafisk inloggning,
+- QEMU/KVM boot,
+- UEFI/OVMF boot,
+- graphical login,
 - KDE Plasma/Wayland,
-- Winnux Welcome inne i systemimagen,
-- nätverkstest i VM,
-- update och rollback,
-- diskimagegenerering,
-- fysisk hårdvara,
-- installerar- eller diskoperationer.
+- Winnux Welcome inside the system image,
+- network testing inside a VM,
+- update and rollback,
+- disk-image generation,
+- physical hardware,
+- installer or disk operations.
 
-## Nästa verifieringskrav
+## Next verification requirements
 
-En godkänd värd eller CI-runner behöver QEMU, KVM, virtiofsd och OVMF. Nästa test ska använda en uttryckligt temporär virtuell disk eller bcvk:s ephemeral-läge, spara console/journal och tydligt skilja direkt kernelboot från UEFI-boot.
+An approved host or CI runner needs QEMU, KVM, virtiofsd, and OVMF. The next test must use an explicitly temporary virtual disk or bcvk's ephemeral mode, preserve the console and journal, and clearly distinguish direct kernel boot from UEFI boot.

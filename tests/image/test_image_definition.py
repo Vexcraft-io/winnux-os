@@ -15,6 +15,8 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 CONTAINERFILE = REPOSITORY_ROOT / "images/base/Containerfile"
 RELEASE_FILE = REPOSITORY_ROOT / "images/base/files/usr/lib/winnux-release"
 ADR_FILE = REPOSITORY_ROOT / "docs/adr/0002-system-image-base.md"
+IMAGE_README = REPOSITORY_ROOT / "images/base/README.md"
+TEST_EVIDENCE = REPOSITORY_ROOT / "docs/testing/phase-3-image-foundation.md"
 BUILD_SCRIPT = REPOSITORY_ROOT / "scripts/build-base-image.sh"
 VERIFY_SCRIPT = REPOSITORY_ROOT / "tests/image/verify_built_image.py"
 COMPARE_SCRIPT = REPOSITORY_ROOT / "tests/image/compare_built_images.py"
@@ -58,7 +60,19 @@ class ImageDefinitionTest(unittest.TestCase):
         content = ADR_FILE.read_text(encoding="utf-8")
         self.assertIn("- **Status:** Proposed", content)
         self.assertIn(EXPECTED_BASE, content)
-        self.assertIn("ingen QEMU-boot", content)
+        self.assertIn("no QEMU boot", content)
+
+    def test_phase_three_documentation_is_english(self) -> None:
+        content = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in (ADR_FILE, IMAGE_README, TEST_EVIDENCE)
+        )
+        swedish_prose = re.compile(
+            r"[åäöÅÄÖ]|\b(?:och|eller|inte|detta|denna|ingen|utan|från|för|är|"
+            r"ska|samt|bygg|verifierad|användare|säkerhet)\b",
+            re.IGNORECASE,
+        )
+        self.assertNotRegex(content, swedish_prose)
 
     def test_build_uses_deterministic_timestamps(self) -> None:
         content = BUILD_SCRIPT.read_text(encoding="utf-8")

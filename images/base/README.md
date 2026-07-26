@@ -1,44 +1,44 @@
 # Winnux minimal bootc image foundation
 
-Detta är en tracer bullet för Winnux 0.1:s systemimage. Den är inte en komplett Linuxdistribution och har ännu inte verifierats som bootbar.
+This is a tracer bullet for the Winnux 0.1 system image. It is not a complete Linux distribution and has not yet been verified as bootable.
 
-## Omfattning
+## Scope
 
-Den aktuella vertikalen:
+The current vertical:
 
-- bygger på en digestlåst Fedora 44 bootc-image,
-- lägger till maskinläsbar Winnux Developer Preview-metadata,
-- behåller Fedora `os-release` oförändrad,
-- kör `bootc container lint`,
-- installerar inga ytterligare paket,
-- innehåller ingen installerare eller diskhantering.
+- is based on a digest-pinned Fedora 44 bootc image,
+- adds machine-readable Winnux Developer Preview metadata,
+- leaves the Fedora `os-release` unchanged,
+- runs `bootc container lint`,
+- installs no additional packages,
+- contains no installer or disk-management logic.
 
-## Bygg och verifiera
+## Build and verify
 
-Från repositoryroten:
+From the repository root:
 
 ```bash
 scripts/build-base-image.sh
 ```
 
-Scriptet bygger `localhost/winnux-base:0.1-dev` explicit för `linux/amd64` med `--pull=never` och kör både statiska kontraktstester och runtime-verifiering. Den exakt digestlåsta basimagen måste därför redan finnas i den lokala Podman-lagringen; scriptet avbryter annars med ett explicit pull-kommando.
+The script builds `localhost/winnux-base:0.1-dev` explicitly for `linux/amd64` with `--pull=never`, then runs static contract tests and runtime verification. The exact digest-pinned base image must therefore already exist in local Podman storage. Otherwise, the script stops with an explicit pull command.
 
-För en ren tvåbyggnadsjämförelse:
+For a clean two-build comparison:
 
 ```bash
 scripts/check-image-reproducibility.sh
 ```
 
-Byggscriptet använder fast epoch och omskrivna lagertimestamps. Kontrollscriptet avvisar identiska användarreferenser och sparar en separat inspektionssnapshot omedelbart efter varje bygge. Snapshots måste ha identiskt image-ID, identiska RootFS-lager och identisk created-metadata.
+The build script uses a fixed epoch and rewrites layer timestamps. The check script rejects identical user-supplied references and saves an independent inspection snapshot immediately after each build. The snapshots must have identical image IDs, RootFS layers, and created metadata.
 
-## Ärligt ej verifierat
+## Explicitly not verified
 
-- ingen QEMU/KVM-boot,
-- ingen UEFI-verifiering,
-- ingen KDE Plasma eller grafisk inloggning,
-- ingen Winnux Welcome i imagen,
-- ingen update eller rollback,
-- ingen fysisk hårdvara,
-- inga installerar- eller diskoperationer.
+- no QEMU/KVM boot,
+- no UEFI verification,
+- no KDE Plasma or graphical login,
+- no Winnux Welcome application inside the image,
+- no update or rollback,
+- no physical hardware,
+- no installer or disk operations.
 
-Det föreslagna arkitekturbeslutet finns i [`docs/adr/0002-system-image-base.md`](../../docs/adr/0002-system-image-base.md).
+The proposed architecture decision is documented in [`docs/adr/0002-system-image-base.md`](../../docs/adr/0002-system-image-base.md).
