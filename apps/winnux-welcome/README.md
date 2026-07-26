@@ -1,29 +1,29 @@
 # Winnux Welcome
 
-`winnux-welcome` är den första körbara vertikalen för Winnux 0.1 Developer Preview. Den provar Qt 6, QML, Kirigami, KI18n/gettext och KConfig genom en grafisk språk- och regionsida.
+`winnux-welcome` is the first executable vertical slice for the Winnux 0.1 Developer Preview. It exercises Qt 6, QML, Kirigami, KI18n/gettext, and KConfig through a graphical language and region page.
 
-## Implementerat i denna vertikal
+## Implemented in this vertical slice
 
-- engelskt källspråk och svensk gettextkatalog,
-- direkt byte mellan engelska och svenska utan omstart,
-- kontrollerad engelsk fallback för ogiltig eller saknad locale,
-- språk med egna namn och utan nationsflaggor,
-- separata val för språk, land/region och tangentbordslayout,
-- lokal persistens under användarens XDG-konfigurationskatalog,
-- regional förhandsvisning av datum och tal,
-- Winnux-identitet och tydlig Developer Preview-varning,
-- RTL-mirroring i QML-arkitekturen,
-- offscreen-tester och installerbar KDE-skrivbordspost.
+- English source language and a Swedish gettext catalog,
+- immediate switching between English and Swedish without restarting,
+- controlled English fallback for an invalid or missing locale,
+- languages shown by their own names and without national flags,
+- separate selections for language, country/region, and keyboard layout,
+- local persistence under the user's XDG configuration directory,
+- regional preview of dates and numbers,
+- Winnux identity and a clear Developer Preview warning,
+- RTL mirroring in the QML architecture,
+- offscreen tests and an installable KDE desktop entry.
 
-## Säkerhetsgräns
+## Security boundary
 
-Programmet är oprivilegierat. Det sparar endast sina egna lokala val i `winnux/winnux-welcome.conf`. Det ändrar inte systemets globala locale eller tangentbord, partitionerar inte diskar och utför ingen migrering, installation, telemetri eller molnsynkronisering.
+The application is unprivileged. It saves only its own local selections in `winnux/winnux-welcome.conf`. It does not change the system's global locale or keyboard, partition disks, or perform migration, installation, telemetry, or cloud synchronization.
 
-Detta är inte bevis för att en Winnux-image, QEMU-boot, installerare, uppdatering eller rollback fungerar. De verifieras i senare leveranser enligt repositoryts release-scope.
+This is not evidence that a Winnux image, QEMU boot, installer, update, or rollback works. Those are verified in later deliverables according to the repository's release scope.
 
-## Reproducerbar byggning och test
+## Reproducible build and test
 
-Buildern använder den digestlåsta Fedora 44-basen i `containers/welcome-builder/Containerfile`.
+The builder uses the digest-pinned Fedora 44 base in `containers/welcome-builder/Containerfile`.
 
 ```bash
 podman build \
@@ -37,7 +37,7 @@ podman run --rm --userns=keep-id \
   bash -lc 'cmake -S . -B build/welcome -G Ninja && cmake --build build/welcome && ctest --test-dir build/welcome --output-on-failure'
 ```
 
-Starttest utan användarinteraktion:
+Startup test without user interaction:
 
 ```bash
 podman run --rm --userns=keep-id \
@@ -49,6 +49,6 @@ podman run --rm --userns=keep-id \
   build/welcome/apps/winnux-welcome/winnux-welcome --smoke-test
 ```
 
-## Installationstest
+## Installation test
 
-CTest bygger ett isolerat installträd och verifierar binären, svensk MO-katalog, KDE-skrivbordspost och fyra godkända Winnux-ikoner. Ingen installation sker på värdsystemet under testet.
+CTest builds an isolated installation tree and verifies the binary, Swedish MO catalog, KDE desktop entry, and four approved Winnux icons. Nothing is installed on the host system during the test.

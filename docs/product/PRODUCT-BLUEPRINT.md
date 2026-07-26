@@ -2,183 +2,183 @@
 
 ## Status
 
-Detta är Winnux styrande produktdefinition under tidig utveckling. Den skiljer mellan beslutade produktprinciper, planerade funktioner och öppna beslut. Dokumentet är inte bevis för att en image, enhet, drivrutin eller applikation fungerar.
+This is Winnux's governing product definition during early development. It distinguishes between decided product principles, planned features, and open decisions. The document is not evidence that an image, device, driver, or application works.
 
-## Målgrupp
+## Target audience
 
-Winnux byggs i första hand för Windows-användare som byter till Linux och som vill använda sin dator utan att först bli Linuxexperter.
+Winnux is built primarily for Windows users moving to Linux who want to use their computer without first becoming Linux experts.
 
-Målgruppen omfattar användare som:
+The target audience includes users who:
 
-- känner igen Windows arbetssätt men inte Linux terminologi,
-- behöver skydda befintliga filer och ofta vill behålla Windows under en övergång,
-- använder vanliga Windowsprogram, webbtjänster och spel,
-- vill ha ett lugnare, säkrare och enklare system,
-- förväntar sig grafiska verktyg i stället för terminalkommandon.
+- recognize Windows workflows but not Linux terminology,
+- need to protect existing files and often want to retain Windows during a transition,
+- use common Windows applications, web services, and games,
+- want a calmer, safer, and simpler system,
+- expect graphical tools instead of terminal commands.
 
-## Produktlöfte
+## Product promise
 
-> Winnux ska vara den enklaste och tryggaste vägen från Windows till Linux.
+> Winnux will be the easiest and safest path from Windows to Linux.
 
-Systemet ska kännas bekant utan att kopiera Windows identitet. Användaren ska känna igen grundläggande mönster som startmeny, aktivitetsfält, skrivbord, filhantering, systemfält, genvägar och grafiska inställningar. Winnux ska samtidigt minska avbrott, kontotvång, reklam, teknisk jargong och rädsla för uppdateringar.
+The system should feel familiar without copying the Windows identity. Users should recognize basic patterns such as the Start menu, taskbar, desktop, file management, system tray, shortcuts, and graphical settings. At the same time, Winnux should reduce interruptions, mandatory accounts, advertising, technical jargon, and fear of updates.
 
-## Beslutade kärnprinciper
+## Decided core principles
 
-### 1. Trygg övergång före snabb installation
+### 1. Safe transition before fast installation
 
-Winnux får inte pressa en osäker användare att radera Windows eller riskera personliga filer.
+Winnux must not pressure an uncertain user to erase Windows or risk personal files.
 
-Den rekommenderade vägen är:
+The recommended path is:
 
-1. kontrollera datorns hårdvara,
-2. inventera viktiga program, spel och filer,
-3. prova Winnux utan installation,
-4. installera bredvid Windows under en övergångsperiod,
-5. migrera data med verifiering,
-6. ersätta Windows först när användaren uttryckligen är redo.
+1. check the computer's hardware,
+2. inventory important applications, games, and files,
+3. try Winnux without installation,
+4. install alongside Windows during a transition period,
+5. migrate data with verification,
+6. replace Windows only when the user is explicitly ready.
 
-En ren installation ska finnas som avancerat alternativ. Den ska visa exakt vad som raderas, kräva tydlig bekräftelse och ha en dokumenterad backup- och recoveryväg. Agenter får aldrig självständigt partitionera eller radera verkliga diskar.
+A clean installation must be available as an advanced option. It must show exactly what will be erased, require clear confirmation, and have a documented backup and recovery path. Agents must never independently partition or erase real disks.
 
-### 2. Linuxapplikationer först, begriplig Windowskompatibilitet
+### 2. Linux applications first, understandable Windows compatibility
 
-Winnux rekommenderar en verifierad Linuxversion när den finns. I annat fall ska användaren få ett begripligt besked:
+Winnux recommends a verified Linux version when one exists. Otherwise, the user must receive an understandable status:
 
-- Linuxversion finns,
-- rekommenderat Linuxalternativ finns,
-- Windowsversion fungerar i Winnux,
-- fungerar med dokumenterade begränsningar,
-- fungerar inte ännu,
-- kräver en separat Windowsmiljö.
+- a Linux version is available,
+- a recommended Linux alternative is available,
+- the Windows version works in Winnux,
+- works with documented limitations,
+- does not work yet,
+- requires a separate Windows environment.
 
-Wine, Proton, prefix och kompatibilitetsmotorer är implementationstermer och ska normalt inte krävas av användaren. Kompatibilitetsstatus får bara påstås när den stöds av dokumenterade testresultat.
+Wine, Proton, prefixes, and compatibility engines are implementation terms and should not normally be required knowledge for the user. Compatibility status may be claimed only when supported by documented test results.
 
-### 3. Lokal användning utan kontotvång
+### 3. Local use without mandatory accounts
 
-Winnux ska fungera med ett lokalt konto och utan obligatorisk internetanslutning under grundinstallationen.
+Winnux must work with a local account and without a mandatory internet connection during basic installation.
 
-- Winnux-konto är inte ett krav för att använda datorn.
-- Molnbackup och synkronisering är frivilliga funktioner.
-- Användaren väljer själv tjänst och vilka data som delas.
-- Personliga filer laddas inte upp utan uttryckligt val.
-- Reklam och marknadsföringsprofiler hör inte hemma i operativsystemet.
-- Telemetri är avstängd som standard.
+- A Winnux account is not required to use the computer.
+- Cloud backup and synchronization are optional features.
+- Users choose the service and which data are shared.
+- Personal files are not uploaded without an explicit choice.
+- Advertising and marketing profiles have no place in the operating system.
+- Telemetry is disabled by default.
 
-### 4. Atomiska uppdateringar och begriplig rollback
+### 4. Atomic updates and understandable rollback
 
-Winnux ska uppdateras som en sammanhängande, återställningsbar systemversion.
+Winnux must update as a coherent, restorable system version.
 
-- Uppdateringar kan hämtas i bakgrunden.
-- Användaren bestämmer när omstart sker.
-- Föregående fungerande deployment bevaras.
-- Upprepade startproblem ska leda till ett begripligt recoveryflöde.
-- Systemrollback ska normalt inte radera personliga filer.
-- Status och fel förklaras med användarord, inte paket- eller transaktionsjargong.
+- Updates can be downloaded in the background.
+- The user decides when to restart.
+- The previous working deployment is retained.
+- Repeated boot problems must lead to an understandable recovery flow.
+- System rollback should not normally erase personal files.
+- Status and errors are explained in user-facing language, not package or transaction jargon.
 
-### 5. Bekant skrivbord med egen Winnux-identitet
+### 5. Familiar desktop with a distinct Winnux identity
 
-Winnux standardskrivbord ska använda en klassisk panel längst ned. Winnux-menyn och sökningen ligger till vänster, fästa och öppna program visas i panelen och systemstatus som nätverk, ljud, batteri, notifieringar och klocka ligger till höger.
+The Winnux default desktop must use a classic panel along the bottom. The Winnux menu and search are on the left, pinned and open applications appear in the panel, and system status such as network, sound, battery, notifications, and clock is on the right.
 
-Layouten ska vara begriplig för användare från både Windows 10 och Windows 11 utan att kopiera Microsofts visuella identitet. En centrerad panellayout kan erbjudas som ett frivilligt senare val, men första starten ska inte kräva att en ny användare förstår eller väljer mellan skrivbordslayouter.
+The layout must be understandable to users from both Windows 10 and Windows 11 without copying Microsoft's visual identity. A centered-panel layout may be offered as an optional later choice, but the first-run experience must not require a new user to understand or choose between desktop layouts.
 
-Linuxspecifika funktioner som virtuella skrivbord och avancerad panelanpassning får finnas tillgängliga utan att dominera standardupplevelsen.
+Linux-specific features such as virtual desktops and advanced panel customization may be available without dominating the default experience.
 
-### 6. Lokalisering från första användartexten
+### 6. Localization from the first user-facing text
 
-Winnux egna gränssnitt ska vara byggda för flera språk från början. Engelska används som tekniskt källspråk och svenska är det första fullständigt granskade översättningsspråket. Nya språk ska kunna läggas till genom översättningskataloger utan ändringar i programlogiken.
+Winnux's own interfaces must be designed for multiple languages from the outset. English is used as the technical source language, and Swedish is the first fully reviewed translation language. New languages must be addable through translation catalogs without changes to application logic.
 
-Språk, region och tangentbord är separata val. Datum, tid, tal, måttenheter och pluralformer ska följa lokaldata. Layouten ska arkitektoniskt stödja höger-till-vänster-språk och längre översatta texter. Språk visas med sina egna namn, inte med nationsflaggor.
+Language, region, and keyboard are separate selections. Dates, times, numbers, units of measurement, and plural forms must follow locale data. The layout must architecturally support right-to-left languages and longer translated text. Languages are shown by their own names, not by national flags.
 
-Maskinöversättning räknas inte som färdig releaseöversättning utan mänsklig granskning. Saknade strängar ska falla tillbaka kontrollerat till engelska och upptäckas av automatiska kontroller.
+Machine translation does not count as a finished release translation without human review. Missing strings must fall back to English in a controlled manner and be detected by automated checks.
 
-## Avsedd användarresa
+## Intended user journey
 
-### Före installation
+### Before installation
 
-Winnux visar om datorns grafik, nätverk, ljud, Bluetooth, kamera, lagring, viloläge och andra relevanta funktioner har verifierats. Okänd status visas som okänd, aldrig som fungerande.
+Winnux shows whether the computer's graphics, network, sound, Bluetooth, camera, storage, sleep mode, and other relevant functions have been verified. Unknown status is shown as unknown, never as working.
 
-### Prova Winnux
+### Try Winnux
 
-Användaren kan starta från ett externt medium och prova skrivbord, nätverk, bildskärm, ljud och centrala program utan att ändra intern lagring.
+The user can boot from external media and try the desktop, network, display, sound, and core applications without changing internal storage.
 
-### Planera bytet
+### Plan the move
 
-Winnux Migrate sammanställer filer, program och spel. Resultatet ska vara en handlingsplan med kompatibilitetsstatus, alternativ och risker.
+Winnux Migrate compiles an inventory of files, applications, and games. The result must be an action plan with compatibility status, alternatives, and risks.
 
-### Installera
+### Install
 
-Det rekommenderade installationsflödet bevarar Windows och data när verifierade förutsättningar finns. Alla lagringsåtgärder ska vara förhandsgranskade, reversibla där det är möjligt och testade i isolerade virtuella diskar före fysisk användning.
+The recommended installation flow preserves Windows and data when verified prerequisites are met. All storage operations must be previewed, reversible where possible, and tested on isolated virtual disks before physical use.
 
-### Första starten
+### First-run experience
 
-Winnux Welcome ska hjälpa användaren med:
+Winnux Welcome must help the user with:
 
-- nätverk och uppdateringar,
-- bildskärm, ljud och enheter,
-- filer och webbläsardata,
-- program och spel,
-- konto- och integritetsval,
-- backup, recovery och hur Windows nås under övergången.
+- network and updates,
+- display, sound, and devices,
+- files and browser data,
+- applications and games,
+- account and privacy choices,
+- backup, recovery, and how to access Windows during the transition.
 
-### Daglig användning
+### Daily use
 
-Användaren ska kunna installera program, ändra vanliga systeminställningar, ansluta enheter, uppdatera och återställa systemet utan terminalkunskaper.
+Users must be able to install applications, change common system settings, connect devices, update, and restore the system without terminal knowledge.
 
-## Planerade produktkomponenter
+## Planned product components
 
-- **Winnux Welcome** — första starten och övergångens checklista.
-- **Winnux Migrate** — inventering och verifierad datamigrering.
-- **Winnux Hardware** — begriplig hårdvaru- och drivrutinsstatus.
-- **Winnux Store** — Linuxapplikationer och tydliga installationskällor.
-- **Winnux Bridge** — testad Windowskompatibilitet utan Wine-jargong.
-- **Winnux Gaming** — spelbibliotek och verifierad kompatibilitetsstatus.
-- **Winnux Control** — samlade systeminställningar med användarspråk.
-- **Winnux Repair** — diagnostik, recovery och rollback.
+- **Winnux Welcome** — the first-run experience and transition checklist.
+- **Winnux Migrate** — inventory and verified data migration.
+- **Winnux Hardware** — understandable hardware and driver status.
+- **Winnux Store** — Linux applications and clear installation sources.
+- **Winnux Bridge** — tested Windows compatibility without Wine jargon.
+- **Winnux Gaming** — game library and verified compatibility status.
+- **Winnux Control** — consolidated system settings in user-facing language.
+- **Winnux Repair** — diagnostics, recovery, and rollback.
 
-Namnen beskriver planerade produktområden. De är inte bevis för färdig implementation.
+The names describe planned product areas. They are not evidence of completed implementation.
 
-## Winnux får inte bli
+## Winnux must not become
 
-- en Windowskopia som skapar varumärkesmässig eller teknisk sammanblandning,
-- en Linuxdistribution som kräver terminalkunskaper för normal användning,
-- en installerare som prioriterar hastighet framför användarens data,
-- en samling okontrollerade compatibility hacks,
-- ett reklambaserat eller kontotvingande operativsystem,
-- ett system som döljer okänd hårdvaru- eller programstatus,
-- en visuell demo som saknar testad boot, update och rollback.
+- a Windows copy that creates trademark or technical confusion,
+- a Linux distribution that requires terminal knowledge for normal use,
+- an installer that prioritizes speed over user data,
+- a collection of uncontrolled compatibility hacks,
+- an advertising-based operating system or one that mandates accounts,
+- a system that conceals unknown hardware or application status,
+- a visual demo that lacks tested boot, update, and rollback.
 
-## Framgångskriterier för första användbara testversionen
+## Success criteria for the first usable test version
 
-Dessa kriterier beskriver en senare produktorienterad testversion och är bredare än Winnux 0.1 Developer Preview. Den bindande 0.1-avgränsningen finns i [`docs/releases/VERSION-0.1-SCOPE.md`](../releases/VERSION-0.1-SCOPE.md).
+These criteria describe a later product-oriented test version and are broader than the Winnux 0.1 Developer Preview. The binding 0.1 scope is in [`docs/releases/VERSION-0.1-SCOPE.md`](../releases/VERSION-0.1-SCOPE.md).
 
-I dokumenterade testscenarier ska en Windows-användare kunna:
+In documented test scenarios, a Windows user must be able to:
 
-1. förstå vad Winnux är och vad testversionen inte kan lova,
-2. prova systemet utan att ändra intern lagring,
-3. se verifierad eller okänd hårdvarustatus,
-4. förstå vad som händer med Windows och personliga filer,
-5. installera i en uttryckligt isolerad testmiljö,
-6. genomföra första starten utan terminal,
-7. installera en verifierad Linuxapplikation,
-8. starta ett dokumenterat kompatibelt spel eller Windowsprogram,
-9. installera en systemuppdatering,
-10. återställa föregående fungerande systemversion.
+1. understand what Winnux is and what the test version cannot promise,
+2. try the system without changing internal storage,
+3. see verified or unknown hardware status,
+4. understand what will happen to Windows and personal files,
+5. install in an explicitly isolated test environment,
+6. complete the first-run experience without using a terminal,
+7. install a verified Linux application,
+8. launch a documented compatible game or Windows application,
+9. install a system update,
+10. restore the previous working system version.
 
-## Öppna produktbeslut
+## Open product decisions
 
-Följande ska beslutas innan Winnux kan beskrivas som produktdefinierat:
+The following must be decided before Winnux can be described as product-defined:
 
-- detaljerat visuellt skrivbordsspråk, tema och tillgänglighetsnivå inom den beslutade klassiska panellayouten,
-- standardprogram och vilka filformat som måste täckas från dag ett,
-- språkprioritering och mänsklig översättningskapacitet efter engelska och svenska i 0.1,
-- minsta och rekommenderade hårdvarukrav,
-- supportnivå för AMD, Intel, NVIDIA och ARM,
-- backupmodell före partitionering och hur backup verifieras,
-- vilka Windowsdata och programinställningar som får migreras,
-- modell för compatibility database och testbevis,
-- releasekanaler och hur länge versioner underhålls,
-- support-, finansierings- och eventuell kontomodell,
-- formell namn-, varumärkes- och likhetskontroll samt slutlig återanvändningspolicy för de ägargodkända visuella resurserna.
+- detailed visual desktop language, theme, and accessibility level within the decided classic panel layout,
+- default applications and which file formats must be covered from day one,
+- language priorities and human translation capacity after English and Swedish in 0.1,
+- minimum and recommended hardware requirements,
+- support level for AMD, Intel, NVIDIA, and ARM,
+- backup model before partitioning and how backups are verified,
+- which Windows data and application settings may be migrated,
+- model for the compatibility database and test evidence,
+- release channels and how long versions are maintained,
+- support, funding, and any account model,
+- formal name, trademark, and similarity checks, as well as the final reuse policy for the owner-approved visual assets.
 
-## Beslutsregel
+## Decision rule
 
-Teknikval, gränssnitt och roadmap ska kunna spåras tillbaka till denna produktdefinition. Om ett teknikval inte förbättrar dataskydd, stabilitet, kompatibilitet eller begriplighet för en Windows-användare ska det omprövas.
+Technology choices, interfaces, and the roadmap must be traceable to this product definition. If a technology choice does not improve data protection, stability, compatibility, or understandability for a Windows user, it must be reconsidered.

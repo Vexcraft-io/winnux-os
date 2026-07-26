@@ -16,3 +16,13 @@ if(BUILD_TESTING)
 endif()
 
 add_subdirectory(apps/winnux-welcome)
+
+if(BUILD_TESTING)
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+
+    add_test(
+        NAME winnux-repository.documentation-language
+        COMMAND ${Python3_EXECUTABLE}
+                ${CMAKE_CURRENT_SOURCE_DIR}/tests/repository/test_documentation_language.py
+    )
+endif()
