@@ -97,4 +97,15 @@ Do not publish security-critical vulnerabilities in a public issue. Follow [SECU
 
 ## Licenses
 
-Each component must state its license. Kernel-related material follows the Linux kernel's licensing and upstream rules. Third-party software and binary drivers are distributed only in accordance with their respective license terms. The project's license choices will be documented before any code carrying a new Winnux copyright claim is published.
+Winnux intends to be a proprietary product built using separately licensed
+open-source components. This repository does not currently grant a
+repository-wide open-source license, and no final proprietary license or EULA
+has been legally approved. Kernel-related material follows the Linux kernel's
+licensing and upstream rules. Third-party components retain their own license
+terms.
+
+The proposed boundaries and fail-closed ISO distribution gates are documented
+in [ADR 0006](docs/adr/0006-licensing-and-distribution-compliance.md) and the
+[licensing boundaries](docs/legal/LICENSING-BOUNDARIES.md). No public release
+may claim licensing completion without an exact component inventory,
+corresponding-source verification, third-party notices, and human legal review.
