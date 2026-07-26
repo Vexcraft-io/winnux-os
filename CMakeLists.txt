@@ -52,4 +52,10 @@ if(BUILD_TESTING)
         COMMAND ${Python3_EXECUTABLE}
                 ${CMAKE_CURRENT_SOURCE_DIR}/tests/repository/test_licensing_contract.py
     )
+
+    add_test(
+        NAME winnux-repository.community-health
+        COMMAND ${Python3_EXECUTABLE}
+                ${CMAKE_CURRENT_SOURCE_DIR}/tests/repository/test_community_health.py
+    )
 endif()

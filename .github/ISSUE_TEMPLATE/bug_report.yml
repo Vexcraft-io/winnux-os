@@ -1,0 +1,72 @@
+name: Bug report
+description: Report a reproducible, non-security defect using safe test data.
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping Winnux improve. Do not use this form for
+        vulnerabilities, credentials, personal data, or real-disk experiments.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety checks
+      options:
+        - label: This is not a security vulnerability or data-protection incident.
+          required: true
+        - label: I used QEMU/disposable data or explicitly designated test hardware.
+          required: true
+        - label: I removed credentials, personal data, serial numbers, and private paths.
+          required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Winnux revision or artifact checksum
+      placeholder: Commit SHA or immutable artifact checksum
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Test environment
+      options:
+        - QEMU/KVM
+        - Designated physical test hardware
+        - OCI container only
+        - Documentation or static analysis only
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Safe reproduction steps
+      description: Include exact commands and disposable test setup.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence and tool versions
+      description: Paste logs or machine-readable results without secrets or personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Tests not performed and known limitations
+    validations:
+      required: true

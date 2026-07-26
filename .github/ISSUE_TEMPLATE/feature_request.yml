@@ -1,0 +1,53 @@
+name: Feature proposal
+description: Propose one scoped improvement aligned with Winnux product principles.
+title: "proposal: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Explain the user problem before proposing implementation. Features that
+        affect disks, security, privacy, telemetry, licensing, or release
+        behavior require explicit human review.
+  - type: textarea
+    id: user_problem
+    attributes:
+      label: User problem
+      description: Who is affected and what is difficult or unsafe today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_outcome
+    attributes:
+      label: Proposed outcome
+      description: Describe the observable result without assuming an implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Data, security, compatibility, and recovery risks
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Proposed release scope
+      options:
+        - Winnux 0.1 Developer Preview
+        - Post-0.1 roadmap
+        - Research only
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or primary sources

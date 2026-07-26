@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/Winnux-OS/winnux-os/security/advisories/new
+    about: Do not publish exploit details, credentials, or personal data.
+  - name: Read the Winnux 0.1 scope
+    url: https://github.com/Winnux-OS/winnux-os/blob/main/docs/releases/VERSION-0.1-SCOPE.md
+    about: Check current goals and explicit limitations before filing a proposal.
