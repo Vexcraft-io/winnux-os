@@ -12,6 +12,7 @@ import tempfile
 from pathlib import Path
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 
 
 class CaseSensitiveConfigParser(configparser.ConfigParser):
@@ -65,8 +66,16 @@ def main() -> int:
 
     for size in (64, 128, 256, 512):
         icon = prefix / f"share/icons/hicolor/{size}x{size}/apps/org.winnux.welcome.png"
+        source_icon = (
+            REPOSITORY_ROOT
+            / "assets/brand/transparent/icons"
+            / f"winnux-os-app-icon-transparent-{size}x{size}.png"
+        )
         assert icon.is_file(), f"missing icon: {icon}"
         assert png_dimensions(icon) == (size, size), f"wrong icon dimensions: {icon}"
+        assert icon.read_bytes() == source_icon.read_bytes(), (
+            f"installed icon differs from canonical transparent asset: {icon}"
+        )
 
     expected_files = {
         "bin/winnux-welcome",
@@ -120,7 +129,7 @@ def main() -> int:
     finally:
         hidden_build_locale.rename(build_locale)
 
-    print("INSTALL_TREE_PASS binary=1 desktop=1 catalog=sv icons=4 smoke=sv")
+    print("INSTALL_TREE_PASS binary=1 desktop=1 catalog=sv transparent_icons=4 smoke=sv")
     return 0
 
 

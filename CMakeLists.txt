@@ -25,4 +25,10 @@ if(BUILD_TESTING)
         COMMAND ${Python3_EXECUTABLE}
                 ${CMAKE_CURRENT_SOURCE_DIR}/tests/repository/test_documentation_language.py
     )
+
+    add_test(
+        NAME winnux-repository.transparent-brand-assets
+        COMMAND ${Python3_EXECUTABLE}
+                ${CMAKE_CURRENT_SOURCE_DIR}/tests/repository/test_transparent_brand_assets.py
+    )
 endif()

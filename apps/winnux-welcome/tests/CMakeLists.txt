@@ -152,12 +152,17 @@ target_compile_definitions(tst_welcome_ui PRIVATE
     WINNUX_WELCOME_QML="${CMAKE_CURRENT_SOURCE_DIR}/../qml/Main.qml"
 )
 
-set_source_files_properties(${WINNUX_WELCOME_LOGO} PROPERTIES
-    QT_RESOURCE_ALIAS winnux-logo-primary.png
+set_source_files_properties(${WINNUX_WELCOME_LOGO_DARK} PROPERTIES
+    QT_RESOURCE_ALIAS winnux-logo-primary-transparent.png
+)
+set_source_files_properties(${WINNUX_WELCOME_LOGO_LIGHT} PROPERTIES
+    QT_RESOURCE_ALIAS winnux-logo-primary-light-transparent.png
 )
 qt_add_resources(tst_welcome_ui winnux-welcome-test-brand
     PREFIX /winnux/brand
-    FILES ${WINNUX_WELCOME_LOGO}
+    FILES
+        ${WINNUX_WELCOME_LOGO_DARK}
+        ${WINNUX_WELCOME_LOGO_LIGHT}
 )
 
 target_link_libraries(tst_welcome_ui PRIVATE

@@ -37,6 +37,15 @@ Kirigami.ApplicationWindow {
         }
     ]
 
+    function logoSourceForBackground(backgroundColor) {
+        const luminance = 0.2126 * backgroundColor.r
+            + 0.7152 * backgroundColor.g
+            + 0.0722 * backgroundColor.b;
+        return luminance < 0.5
+            ? "qrc:/winnux/brand/winnux-logo-primary-light-transparent.png"
+            : "qrc:/winnux/brand/winnux-logo-primary-transparent.png";
+    }
+
     function optionIndex(options, role, value) {
         for (let index = 0; index < options.length; ++index) {
             if (options[index][role] === value) {
@@ -54,7 +63,7 @@ Kirigami.ApplicationWindow {
 
             Image {
                 objectName: "brandLogo"
-                source: "qrc:/winnux/brand/winnux-logo-primary.png"
+                source: root.logoSourceForBackground(Kirigami.Theme.backgroundColor)
                 sourceSize.width: 280
                 sourceSize.height: 112
                 Layout.alignment: Qt.AlignHCenter

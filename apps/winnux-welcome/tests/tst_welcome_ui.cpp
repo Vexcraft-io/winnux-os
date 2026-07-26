@@ -4,6 +4,7 @@
 #include <KLocalizedQmlContext>
 #include <KLocalizedString>
 #include <QAccessible>
+#include <QColor>
 #include <QCoreApplication>
 #include <QImage>
 
@@ -23,12 +24,59 @@ class WelcomeUiTest : public QObject
 
 private Q_SLOTS:
     void initTestCase();
+    void selectsBrandLogoForLightAndDarkBackgrounds();
     void retranslatesExistingPageWhenLanguageChanges();
 };
 
 void WelcomeUiTest::initTestCase()
 {
     QTest::failOnWarning();
+}
+
+void WelcomeUiTest::selectsBrandLogoForLightAndDarkBackgrounds()
+{
+    QTemporaryDir directory;
+    QVERIFY(directory.isValid());
+
+    QQmlEngine engine;
+    KLocalizedQmlContext *localizedContext = KLocalization::setupLocalizedContext(&engine);
+    localizedContext->setTranslationDomain(QStringLiteral("winnux-welcome"));
+
+    Winnux::LanguageController controller(
+        directory.filePath(QStringLiteral("winnux-welcome.conf")),
+        QStringLiteral("en_US"),
+        [&engine] { engine.retranslate(); });
+    engine.rootContext()->setContextProperty(QStringLiteral("languageController"), &controller);
+
+    Winnux::RegionController regionController(
+        directory.filePath(QStringLiteral("winnux-welcome.conf")),
+        QStringLiteral("US"),
+        QStringLiteral("us"));
+    engine.rootContext()->setContextProperty(QStringLiteral("regionController"), &regionController);
+
+    QQmlComponent component(&engine, QUrl::fromLocalFile(QStringLiteral(WINNUX_WELCOME_QML)));
+    QScopedPointer<QObject> page(component.create());
+    QVERIFY2(page, qPrintable(component.errorString()));
+
+    QVariant lightBackgroundLogo;
+    QVERIFY(QMetaObject::invokeMethod(
+        page.data(),
+        "logoSourceForBackground",
+        Q_RETURN_ARG(QVariant, lightBackgroundLogo),
+        Q_ARG(QVariant, QColor(Qt::white))));
+    QCOMPARE(
+        lightBackgroundLogo.toString(),
+        QStringLiteral("qrc:/winnux/brand/winnux-logo-primary-transparent.png"));
+
+    QVariant darkBackgroundLogo;
+    QVERIFY(QMetaObject::invokeMethod(
+        page.data(),
+        "logoSourceForBackground",
+        Q_RETURN_ARG(QVariant, darkBackgroundLogo),
+        Q_ARG(QVariant, QColor(Qt::black))));
+    QCOMPARE(
+        darkBackgroundLogo.toString(),
+        QStringLiteral("qrc:/winnux/brand/winnux-logo-primary-light-transparent.png"));
 }
 
 void WelcomeUiTest::retranslatesExistingPageWhenLanguageChanges()

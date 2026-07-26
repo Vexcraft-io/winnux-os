@@ -37,6 +37,8 @@ Without separate written permission, the assets may not be used to:
 
 - Master files must be preserved unchanged.
 - Processed or generated variants must be traceable to their master file.
+- The owner-supplied transparent files under `assets/brand/transparent/` are the canonical Developer Preview variants; the earlier files remain preserved for provenance and rollback.
+- Light artwork is used on dark backgrounds and dark artwork on light backgrounds. Application code must select between approved variants rather than recoloring a master file at runtime.
 - Destructive changes to master files require the product owner's approval.
 - AI-generated replacement graphics must not be introduced without an explicit product decision.
 - New visual contributions must state their source and rights status.

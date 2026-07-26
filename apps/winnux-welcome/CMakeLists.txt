@@ -50,15 +50,23 @@ qt_add_qml_module(winnux-welcome
     QML_FILES qml/Main.qml
 )
 
-set(WINNUX_WELCOME_LOGO
-    ${PROJECT_SOURCE_DIR}/assets/brand/logo/winnux-logo-primary.png
+set(WINNUX_WELCOME_LOGO_DARK
+    ${PROJECT_SOURCE_DIR}/assets/brand/transparent/logo/winnux-logo-primary-transparent.png
 )
-set_source_files_properties(${WINNUX_WELCOME_LOGO} PROPERTIES
-    QT_RESOURCE_ALIAS winnux-logo-primary.png
+set(WINNUX_WELCOME_LOGO_LIGHT
+    ${PROJECT_SOURCE_DIR}/assets/brand/transparent/logo/winnux-logo-primary-light-transparent.png
+)
+set_source_files_properties(${WINNUX_WELCOME_LOGO_DARK} PROPERTIES
+    QT_RESOURCE_ALIAS winnux-logo-primary-transparent.png
+)
+set_source_files_properties(${WINNUX_WELCOME_LOGO_LIGHT} PROPERTIES
+    QT_RESOURCE_ALIAS winnux-logo-primary-light-transparent.png
 )
 qt_add_resources(winnux-welcome winnux-welcome-brand
     PREFIX /winnux/brand
-    FILES ${WINNUX_WELCOME_LOGO}
+    FILES
+        ${WINNUX_WELCOME_LOGO_DARK}
+        ${WINNUX_WELCOME_LOGO_LIGHT}
 )
 
 target_link_libraries(winnux-welcome PRIVATE
@@ -86,7 +94,7 @@ install(FILES org.winnux.welcome.desktop
 foreach(WINNUX_ICON_SIZE IN ITEMS 64 128 256 512)
     install(
         FILES
-            ${PROJECT_SOURCE_DIR}/assets/brand/icons/winnux-os-app-icon-${WINNUX_ICON_SIZE}x${WINNUX_ICON_SIZE}.png
+            ${PROJECT_SOURCE_DIR}/assets/brand/transparent/icons/winnux-os-app-icon-transparent-${WINNUX_ICON_SIZE}x${WINNUX_ICON_SIZE}.png
         DESTINATION
             ${CMAKE_INSTALL_DATADIR}/icons/hicolor/${WINNUX_ICON_SIZE}x${WINNUX_ICON_SIZE}/apps
         RENAME org.winnux.welcome.png
