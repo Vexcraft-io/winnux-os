@@ -1,0 +1,16 @@
+[Unit]
+Description=Winnux graphical greeter smoke marker
+Documentation=file:/usr/lib/winnux/desktop-session.env
+ConditionKernelCommandLine=winnux.graphical-smoke=1
+After=graphical.target display-manager.service
+Wants=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/winnux-graphical-smoke
+StandardOutput=journal+console
+StandardError=journal+console
+TimeoutStartSec=240
+
+[Install]
+WantedBy=graphical.target

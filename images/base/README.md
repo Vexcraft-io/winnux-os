@@ -64,6 +64,28 @@ The harness requires KVM, QEMU, qemu-img, bcvk, and OVMF. It creates only tempor
 
 Headless smoke success after desktop packages only proves that the larger image still reaches multi-user smoke markers when the smoke kernel arguments are used. It does not prove the greeter or Plasma session.
 
+## QEMU graphical greeter smoke test
+
+This path boots the default `graphical.target` with a kernel-argument-gated greeter probe. It does not replace the headless harness.
+
+```bash
+mkdir -p build/phase5-evidence
+python3 scripts/run_qemu_graphical_smoke.py \
+  --image localhost/winnux-base:0.1-dev \
+  --evidence-directory build/phase5-evidence/first-graphical-greeter
+```
+
+Safety contract highlights:
+
+- only the local image tags `localhost/winnux-base:0.1-dev` or `localhost/winnux-base:0.1-desktop`,
+- temporary qcow2 only; no host block devices,
+- networking disabled (`-nic none`),
+- KVM required with no TCG fallback,
+- emulated VGA display device with `-display none` for CI-friendly collection,
+- success requires ordered serial markers for the Plasma Wayland session file, active display manager, greeter smoke marker, and controlled ACPI S5 shutdown.
+
+Passing this test proves greeter/display-manager progress markers only. It does **not** prove a logged-in Plasma desktop, panel layout, OpenGL, Vulkan, VA-API, or physical hardware.
+
 ## Explicitly not verified by this definition alone
 
 - graphical login appears,

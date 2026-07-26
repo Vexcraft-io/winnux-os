@@ -39,3 +39,16 @@ RUN set -eu \
     && if rpm -q nvidia-gpu-firmware >/dev/null 2>&1; then echo "excluded package installed: nvidia-gpu-firmware" >&2; exit 1; fi \
     && test -f /usr/share/wayland-sessions/plasma.desktop \
     && bootc container lint
+
+# Kernel-argument-gated graphical greeter smoke units. Kept in a later layer so
+# package installation remains cacheable when only the smoke probe changes.
+COPY images/base/files/usr/libexec/winnux-graphical-smoke /usr/libexec/winnux-graphical-smoke
+COPY images/base/files/usr/lib/systemd/system/winnux-graphical-smoke.service /usr/lib/systemd/system/winnux-graphical-smoke.service
+RUN set -eu \
+    && chmod 0755 /usr/libexec/winnux-graphical-smoke \
+    && systemctl enable winnux-graphical-smoke.service \
+    && test -x /usr/libexec/winnux-graphical-smoke \
+    && test -f /usr/lib/systemd/system/winnux-graphical-smoke.service \
+    && grep -q 'ConditionKernelCommandLine=winnux.graphical-smoke=1' \
+        /usr/lib/systemd/system/winnux-graphical-smoke.service \
+    && bootc container lint

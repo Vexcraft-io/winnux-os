@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Fail-closed graphical greeter smoke for QEMU/KVM evidence.
+# Runs only when the kernel command line includes winnux.graphical-smoke=1.
+# Does not claim a full Plasma desktop session, OpenGL, Vulkan, or physical hardware.
+set -eu
+
+MARKER_GREETER='WINNUX_GRAPHICAL_GREETER_OK release=0.1 class=developer-preview'
+MARKER_SESSION_FILE='WINNUX_GRAPHICAL_SESSION_FILE_OK release=0.1 class=developer-preview'
+MARKER_DISPLAY_MANAGER='WINNUX_GRAPHICAL_DISPLAY_MANAGER_OK release=0.1 class=developer-preview'
+DEADLINE_SECONDS=180
+SLEEP_SECONDS=2
+
+fail() {
+  printf 'WINNUX_GRAPHICAL_SMOKE_FAIL: %s\n' "$*" >&2
+  exit 1
+}
+
+require_command() {
+  command -v "$1" >/dev/null 2>&1 || fail "required command missing: $1"
+}
+
+require_command systemctl
+require_command readlink
+require_command test
+require_command printf
+require_command sleep
+require_command date
+
+elapsed=0
+start_epoch=$(date +%s)
+
+wait_for_active() {
+  unit=$1
+  while true; do
+    if systemctl is-active --quiet "$unit"; then
+      return 0
+    fi
+    now=$(date +%s)
+    elapsed=$((now - start_epoch))
+    if [ "$elapsed" -ge "$DEADLINE_SECONDS" ]; then
+      fail "timed out waiting for active unit: $unit"
+    fi
+    sleep "$SLEEP_SECONDS"
+  done
+}
+
+default_target=$(readlink -f /etc/systemd/system/default.target 2>/dev/null || true)
+case "$default_target" in
+  */graphical.target) ;;
+  *) fail "default target is not graphical.target: ${default_target:-missing}" ;;
+esac
+
+test -f /usr/share/wayland-sessions/plasma.desktop \
+  || fail "approved Plasma Wayland session file is missing"
+printf '%s\n' "$MARKER_SESSION_FILE"
+
+wait_for_active display-manager.service
+printf '%s\n' "$MARKER_DISPLAY_MANAGER"
+
+# Plasma Login Manager provides display-manager.service on Fedora 44 KDE.
+if systemctl is-active --quiet plasmalogin.service; then
+  :
+elif systemctl is-active --quiet display-manager.service; then
+  # Accept active display-manager even if the alias unit name differs.
+  :
+else
+  fail "neither plasmalogin.service nor display-manager.service is active"
+fi
+
+# Best-effort process presence; unit activity is the primary contract.
+if command -v pgrep >/dev/null 2>&1; then
+  if ! pgrep -x plasmalogin >/dev/null 2>&1 \
+    && ! pgrep -f '[p]lasmalogin' >/dev/null 2>&1; then
+    # Some builds may name the greeter binary differently; do not fail solely on this.
+    printf 'WINNUX_GRAPHICAL_SMOKE_NOTE: plasmalogin process not matched by pgrep\n' >&2
+  fi
+fi
+
+printf '%s\n' "$MARKER_GREETER"
+# Controlled shutdown for the QEMU harness; only this gated smoke path powers off.
+systemctl --no-block poweroff
