@@ -86,10 +86,33 @@ Safety contract highlights:
 
 Passing this test proves greeter/display-manager progress markers only. It does **not** prove a logged-in Plasma desktop, panel layout, OpenGL, Vulkan, VA-API, or physical hardware.
 
+## QEMU isolated Plasma session smoke test
+
+This separate path creates a reserved test user only in the gated writable VM
+deployment, starts a Plasma session, and checks logind plus the core session
+processes:
+
+```bash
+mkdir -p build/phase6-evidence
+python3 scripts/run_qemu_plasma_session_smoke.py \
+  --image localhost/winnux-base:0.1-dev \
+  --evidence-directory build/phase6-evidence/manual-session
+```
+
+The harness retains the same local-image allowlist, temporary-disk boundary,
+KVM requirement, disabled network, and fail-closed marker ordering. The
+`winnux-smoke` account and automatic-login configuration are not present in the
+normal image; gated guest units create them only when
+`winnux.plasma-session-smoke=1` is supplied.
+
+Passing proves that logind observed a Wayland session for the isolated user and
+that `plasmashell` and `kwin_wayland` were running. It does **not** verify pixels,
+interaction, panel layout, graphics acceleration, or application behavior.
+
 ## Explicitly not verified by this definition alone
 
-- graphical login appears,
-- Plasma Wayland session starts with the approved panel layout,
+- a visible and interactive graphical login,
+- Plasma Wayland renders the approved panel layout,
 - OpenGL, Vulkan, or VA-API acceleration works,
 - Winnux Welcome runs inside the image,
 - Secure Boot,

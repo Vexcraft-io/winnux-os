@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Fail-closed Plasma Wayland user-session probe for disposable QEMU evidence.
+# Runs only when winnux.plasma-session-smoke=1 is present on the kernel command line.
+set -euo pipefail
+
+SMOKE_USER='winnux-smoke'
+DEADLINE_SECONDS=240
+SLEEP_SECONDS=2
+MARKER_USER="WINNUX_PLASMA_SESSION_USER_OK user=${SMOKE_USER} release=0.1 class=developer-preview"
+MARKER_WAYLAND="WINNUX_PLASMA_SESSION_WAYLAND_OK user=${SMOKE_USER} release=0.1 class=developer-preview"
+MARKER_SHELL="WINNUX_PLASMA_SESSION_SHELL_OK user=${SMOKE_USER} release=0.1 class=developer-preview"
+
+fail() {
+  printf 'WINNUX_PLASMA_SESSION_SMOKE_FAIL: %s\n' "$*" >&2
+  exit 1
+}
+
+for command in awk cut date getent loginctl pgrep printf sleep systemctl test; do
+  command -v "$command" >/dev/null 2>&1 || fail "required command missing: $command"
+done
+
+uid=$(getent passwd "$SMOKE_USER" | cut -d: -f3)
+test -n "$uid" || fail "reserved smoke user is missing"
+
+start_epoch=$(date +%s)
+session_id=''
+while test -z "$session_id"; do
+  session_id=$(loginctl list-sessions --no-legend 2>/dev/null \
+    | awk -v user="$SMOKE_USER" '$3 == user { print $1; exit }')
+  now=$(date +%s)
+  if test "$((now - start_epoch))" -ge "$DEADLINE_SECONDS"; then
+    fail "timed out waiting for the smoke user session"
+  fi
+  test -n "$session_id" || sleep "$SLEEP_SECONDS"
+done
+
+session_name=$(loginctl show-session "$session_id" --property=Name --value)
+test "$session_name" = "$SMOKE_USER" \
+  || fail "session user mismatch: ${session_name:-missing}"
+printf '%s\n' "$MARKER_USER"
+
+session_type=$(loginctl show-session "$session_id" --property=Type --value)
+test "$session_type" = 'wayland' \
+  || fail "session type is not Wayland: ${session_type:-missing}"
+printf '%s\n' "$MARKER_WAYLAND"
+
+while ! pgrep -u "$uid" -x plasmashell >/dev/null 2>&1 \
+  || ! pgrep -u "$uid" -x kwin_wayland >/dev/null 2>&1; do
+  now=$(date +%s)
+  if test "$((now - start_epoch))" -ge "$DEADLINE_SECONDS"; then
+    fail "timed out waiting for plasmashell and kwin_wayland"
+  fi
+  sleep "$SLEEP_SECONDS"
+done
+printf '%s\n' "$MARKER_SHELL"
+
+# Controlled shutdown for this disposable gated QEMU profile only.
+systemctl --no-block poweroff
