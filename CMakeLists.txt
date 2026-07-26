@@ -29,6 +29,11 @@ if(BUILD_TESTING)
             ${CMAKE_SOURCE_DIR}/tests/boot/test_graphical_smoke_definition.py
     )
     add_test(
+        NAME winnux-image.tryable-desktop-definition
+        COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/image/test_tryable_desktop_definition.py
+    )
+    add_test(
         NAME winnux-boot.plasma-session-smoke-contract
         COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/tests/boot/test_plasma_session_smoke_definition.py

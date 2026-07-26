@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/LayoutTemplate",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Winnux"
+            }
+        ],
+        "Category": "",
+        "Description": "Winnux classic bottom panel: menu left, tasks, tray and clock right",
+        "EnabledByDefault": true,
+        "Id": "org.winnux.desktop.defaultPanel",
+        "License": "MIT",
+        "Name": "Winnux Default Panel",
+        "Website": "https://winnux.org"
+    },
+    "X-Plasma-ContainmentCategories": [
+        "panel"
+    ],
+    "X-Plasma-Shell": "plasmashell"
+}
