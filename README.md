@@ -1,7 +1,7 @@
 # Winnux
 
 <p align="center">
-  <img src="assets/brand/logo/winnux-logo-primary.png" alt="Winnux" width="420">
+  <img src="assets/brand/transparent/logo/winnux-logo-primary-transparent.png" alt="Winnux" width="420">
 </p>
 
 **The easiest and safest path from Windows to Linux.**

@@ -11,7 +11,9 @@
 - separate selections for language, country/region, and keyboard layout,
 - local persistence under the user's XDG configuration directory,
 - regional preview of dates and numbers,
-- Winnux identity and a clear Developer Preview warning,
+- a transparent Winnux logo that selects a light or dark variant from the active Kirigami background,
+- transparent Winnux application icons at the installed desktop sizes,
+- a clear Developer Preview warning,
 - RTL mirroring in the QML architecture,
 - offscreen tests and an installable KDE desktop entry.
 
@@ -51,4 +53,4 @@ podman run --rm --userns=keep-id \
 
 ## Installation test
 
-CTest builds an isolated installation tree and verifies the binary, Swedish MO catalog, KDE desktop entry, and four approved Winnux icons. Nothing is installed on the host system during the test.
+CTest builds an isolated installation tree and verifies the binary, Swedish MO catalog, KDE desktop entry, and four approved transparent Winnux icons. Nothing is installed on the host system during the test.
