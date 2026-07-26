@@ -1,0 +1,16 @@
+[Unit]
+Description=Verify the gated Winnux Plasma Wayland QEMU smoke session
+ConditionKernelCommandLine=winnux.plasma-session-smoke=1
+After=display-manager.service winnux-plasma-session-smoke-prepare.service
+Requires=winnux-plasma-session-smoke-prepare.service
+Wants=display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/winnux-plasma-session-smoke
+StandardOutput=journal+console
+StandardError=journal+console
+TimeoutStartSec=300
+
+[Install]
+WantedBy=graphical.target

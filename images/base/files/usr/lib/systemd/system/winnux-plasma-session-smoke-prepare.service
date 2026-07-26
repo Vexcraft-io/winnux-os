@@ -1,0 +1,16 @@
+[Unit]
+Description=Prepare the gated Winnux Plasma session QEMU smoke user
+ConditionKernelCommandLine=winnux.plasma-session-smoke=1
+Before=plasmalogin.service display-manager.service
+After=systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/winnux-plasma-session-smoke-prepare
+StandardOutput=journal+console
+StandardError=journal+console
+RemainAfterExit=yes
+TimeoutStartSec=60
+
+[Install]
+WantedBy=graphical.target

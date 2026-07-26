@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Prepare an isolated disposable QEMU user for the gated Plasma session smoke.
+# Runs only when winnux.plasma-session-smoke=1 is present on the kernel command line.
+set -euo pipefail
+
+SMOKE_USER='winnux-smoke'
+CONFIG_DIRECTORY='/etc/plasmalogin.conf.d'
+CONFIG_FILE="${CONFIG_DIRECTORY}/90-winnux-plasma-session-smoke.conf"
+
+fail() {
+  printf 'WINNUX_PLASMA_SESSION_PREPARE_FAIL: %s\n' "$*" >&2
+  exit 1
+}
+
+for command in chmod cut getent grep install passwd printf test useradd; do
+  command -v "$command" >/dev/null 2>&1 || fail "required command missing: $command"
+done
+
+if getent passwd "$SMOKE_USER" >/dev/null; then
+  fail "reserved smoke user already exists before gated preparation"
+fi
+
+useradd --create-home --user-group --shell /bin/bash "$SMOKE_USER"
+passwd --lock "$SMOKE_USER" >/dev/null
+
+install -d -m 0755 "$CONFIG_DIRECTORY"
+umask 022
+printf '%s\n' \
+  '[Autologin]' \
+  'Relogin=false' \
+  'Session=plasma.desktop' \
+  "User=${SMOKE_USER}" \
+  >"$CONFIG_FILE"
+chmod 0644 "$CONFIG_FILE"
+
+test "$(getent passwd "$SMOKE_USER" | cut -d: -f1)" = "$SMOKE_USER" \
+  || fail "smoke user creation was not observable"
+grep -qx "User=${SMOKE_USER}" "$CONFIG_FILE" \
+  || fail "autologin configuration was not written"
+
+printf 'WINNUX_PLASMA_SESSION_PREPARED user=%s release=0.1 class=developer-preview\n' \
+  "$SMOKE_USER"
