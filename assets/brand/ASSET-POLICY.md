@@ -2,53 +2,53 @@
 
 ## Status
 
-Winnux projektägare har bekräftat ägarskap till de importerade visuella resurserna och godkänt att de används inom Winnux.
+The Winnux project owner has confirmed ownership of the imported visual assets and approved their use within Winnux.
 
-Resurserna är en utvecklingsidentitet. Ägarskapsbekräftelsen ersätter inte en formell namn-, varumärkes- eller likhetskontroll före offentlig eller kommersiell lansering.
+The assets are a development identity. Confirmation of ownership does not replace formal name, trademark, or similarity checks before a public or commercial launch.
 
-## Rättigheter
+## Rights
 
-**Alla rättigheter förbehålls.**
+**All rights reserved.**
 
-De visuella resurserna omfattas inte automatiskt av den licens som senare väljs för Winnux källkod. Att filerna kan läsas eller laddas ned från ett publikt repository innebär inte att en generell licens lämnas för att använda Winnux namn, logotyp, ikoner eller visuella identitet i andra produkter eller distributioner.
+The visual assets are not automatically covered by whatever license is later selected for the Winnux source code. The fact that the files can be viewed or downloaded from a public repository does not constitute a general license to use the Winnux name, logo, icons, or visual identity in other products or distributions.
 
-## Godkänd projektanvändning
+## Approved project use
 
-Resurserna får inom det officiella Winnux-projektet användas för:
+Within the official Winnux project, the assets may be used for:
 
-- projektdokumentation och repositorypresentation,
-- Winnux webbplats och webbmetadata,
-- utvecklings- och testversioner av Winnux,
-- Winnux egna skrivbordsapplikationer,
-- system-, boot-, installerar- och recoveryytor efter relevant teknisk verifiering,
-- marknads- och informationsmaterial som uttryckligen godkänts av projektägaren.
+- project documentation and repository presentation,
+- the Winnux website and web metadata,
+- development and test versions of Winnux,
+- Winnux's own desktop applications,
+- system, boot, installer, and recovery surfaces after relevant technical verification,
+- marketing and informational materials expressly approved by the project owner.
 
-## Ingen generell tillåtelse
+## No general permission
 
-Utan separat skriftligt tillstånd får resurserna inte användas för att:
+Without separate written permission, the assets may not be used to:
 
-- antyda att en annan produkt är officiell eller godkänd av Winnux,
-- distribuera ett modifierat system under Winnux namn,
-- skapa förväxlingsbara produkter, tjänster, domäner eller konton,
-- sälja eller licensiera Winnux visuella identitet vidare,
-- ta bort eller vilseleda om ursprung och rättighetsstatus.
+- imply that another product is official or approved by Winnux,
+- distribute a modified system under the Winnux name,
+- create confusingly similar products, services, domains, or accounts,
+- resell or sublicense the Winnux visual identity,
+- remove attribution or misrepresent the assets' origin or rights status.
 
-## Bidrag och ändringar
+## Contributions and modifications
 
-- Masterfiler ska bevaras oförändrade.
-- Bearbetade eller genererade varianter ska kunna spåras till sin masterfil.
-- Destruktiva ändringar av masterfiler kräver produktägarens godkännande.
-- AI-genererad ersättningsgrafik får inte införas utan ett uttryckligt produktbeslut.
-- Nya visuella bidrag måste ange källa och rättighetsstatus.
+- Master files must be preserved unchanged.
+- Processed or generated variants must be traceable to their master file.
+- Destructive changes to master files require the product owner's approval.
+- AI-generated replacement graphics must not be introduced without an explicit product decision.
+- New visual contributions must state their source and rights status.
 
-## Releasekrav
+## Release requirements
 
-Före offentlig stable- eller kommersiell lansering ska projektet dokumentera:
+Before a public stable or commercial launch, the project must document:
 
-1. namn-, varumärkes- och likhetskontroll,
-2. slutlig rättighets- och återanvändningspolicy,
-3. färgpalett, frizon och minsta storlek,
-4. kontrast och tillgänglighet för ljusa och mörka ytor,
-5. teknisk verifiering på varje systemyta där resurserna används.
+1. name, trademark, and similarity checks,
+2. the final rights and reuse policy,
+3. color palette, clear space, and minimum size,
+4. contrast and accessibility for light and dark surfaces,
+5. technical verification on every system surface where the assets are used.
 
-Filernas tekniska metadata och kontrollsummor finns i [`docs/brand/ASSET-INVENTORY.md`](../../docs/brand/ASSET-INVENTORY.md).
+Technical metadata and checksums for the files are listed in [`docs/brand/ASSET-INVENTORY.md`](../../docs/brand/ASSET-INVENTORY.md).

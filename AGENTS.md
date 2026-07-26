@@ -1,105 +1,109 @@
 # Winnux Project Instructions
 
-## Syfte och omfattning
+## Purpose and scope
 
-Winnux ska göra övergången från Windows till Linux trygg och begriplig utan att riskera användarens filer. Detta repository innehåller systemimage, paket, policyer, tjänster, tester och dokumentation. Kernelarbete hör hemma i `winnux-kernel`; agentdistributioner hör hemma i `winnux-agent-fleet`.
+Winnux should make the transition from Windows to Linux safe and understandable without putting the user's files at risk. This repository contains the system image, packages, policies, services, tests, and documentation. Kernel work belongs in `winnux-kernel`; agent distributions belong in `winnux-agent-fleet`.
 
-## Prioriteringsordning
+## Order of priority
 
-1. Dataskydd och återställning.
-2. Stabilitet och säkerhet.
-3. Hårdvarukompatibilitet.
-4. Begriplig användarupplevelse utan terminalkrav.
-5. Kompatibilitet och nya funktioner.
+1. Data protection and recovery.
+2. Stability and security.
+3. Hardware compatibility.
+4. An understandable user experience without requiring the terminal.
+5. Compatibility and new features.
 
-Verifierade fakta, slutsatser och antaganden ska märkas tydligt. Påstå inte att en image, drivrutin, enhet eller applikation fungerar utan dokumenterat testresultat.
+Verified facts, conclusions, and assumptions must be clearly labeled. Do not claim that an image, driver, device, or application works without a documented test result.
 
-## Repository- och Gitregler
+## Repository and Git rules
 
-- Arbeta på en separat branch; ändra aldrig `main` direkt efter repositoryts initiala bootstrap.
-- Tillåtna branchprefix: `feature/`, `fix/`, `docs/`, `test/`, `security/`, `release/`.
-- En branch per etapp eller sammanhängande leverans, inte en branch per liten funktion.
-- En pull request ska lösa ett tydligt avgränsat problem.
-- Blanda inte refaktorering och beteendeförändring utan uttrycklig motivering.
-- Force-pusha inte delade branches.
-- Skaparen av en pull request får inte ensam godkänna och slå samman den.
-- Kernel-, installer-, boot-, lagrings-, uppdaterings- och säkerhetskritiska ändringar kräver mänskligt godkännande.
+- Work on a separate branch; never modify `main` directly after the repository's initial bootstrap.
+- Allowed branch prefixes: `feature/`, `fix/`, `docs/`, `test/`, `security/`, `release/`.
+- Use one branch per phase or cohesive delivery, not one branch per small feature.
+- A pull request must solve one clearly scoped problem.
+- Do not mix refactoring and behavioral changes without explicit justification.
+- Do not force-push shared branches.
+- The creator of a pull request may not be the sole person to approve and merge it.
+- Changes critical to the kernel, installer, boot process, storage, update system, or security require human approval.
 
-Commitmeddelanden använder `typ(område): kort beskrivning` med typerna `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `security` eller `revert`.
+Commit messages use `type(scope): short description`, with the types `feat`, `fix`, `docs`, `test`, `refactor`, `build`, `ci`, `security`, or `revert`.
 
-## Arkitekturregler
+## Architecture rules
 
-- Produktionskärnan baseras på en fastlåst signerad stable- eller LTS-tag. Mainline används bara i en separat testkanal.
-- Använd Rust för nya privilegierade systemtjänster när det är praktiskt.
-- Använd QML och Kirigami för Winnux KDE-applikationer.
-- Använd dokumenterade D-Bus-gränssnitt mellan UI och systemtjänster.
-- Använd Polkit för privilegierade användaråtgärder.
-- Validera all extern indata och använd fail-closed för säkerhetsbeslut.
-- Lägg inte komplex eller säkerhetskritisk affärslogik i shellscript när en testbar implementation är rimlig.
-- Shellscript använder strikt felläge (`set -euo pipefail`) när verktygskompatibiliteten tillåter det.
-- Alla releaser ska ha en dokumenterad och testad rollbackväg.
-- Nya publika gränssnitt ska dokumenteras.
+- The production kernel is based on a pinned, signed stable or LTS tag. Mainline is used only in a separate test channel.
+- Use Rust for new privileged system services when practical.
+- Use QML and Kirigami for Winnux KDE applications.
+- Use documented D-Bus interfaces between the UI and system services.
+- Use Polkit for privileged user actions.
+- Validate all external input and fail closed for security decisions.
+- Do not put complex or security-critical business logic in shell scripts when a testable implementation is reasonable.
+- Shell scripts use strict error handling (`set -euo pipefail`) when tool compatibility permits.
+- Every release must have a documented and tested rollback path.
+- New public interfaces must be documented.
 
-## Förbjudna åtgärder
+## Prohibited actions
 
-Agenter får aldrig självständigt:
+Agents must never independently:
 
-- partitionera eller radera verkliga diskar,
-- signera eller publicera en produktionsrelease,
-- använda release- eller Secure Boot-nycklar,
-- ändra DNS, donationskonton, integritetspolicy eller licenser,
-- aktivera telemetri,
-- rotera eller skriva ut hemligheter,
-- köra okänd kod med produktionshemligheter,
-- slå samman sina egna pull requests.
+- partition or erase real disks,
+- sign or publish a production release,
+- use release or Secure Boot keys,
+- change DNS, donation accounts, the privacy policy, or licenses,
+- enable telemetry,
+- rotate or print secrets,
+- run unknown code with production secrets,
+- merge their own pull requests.
 
-Destruktiva disk- och installerartester körs endast i uttryckligt isolerade virtuella diskar eller avsedd fysisk testmiljö.
+Destructive disk and installer tests are run only on explicitly isolated virtual disks or in a designated physical test environment.
 
-## Kernel- och hårdvaruregler
+## Kernel and hardware rules
 
-- Importerad upstreamhistorik får aldrig omskrivas.
-- Varje downstreampatch är separat, dokumenterad och länkad till ett Winnux-issue.
-- Patchen anger kernelversioner, berörd hårdvara, reproduceringssteg och regressionstest.
-- Status är `pending`, `submitted-upstream`, `accepted-upstream` eller `downstream-only`.
-- Ta bort patchen när motsvarande fix finns i använd stable-version.
-- Experimentella kernelalternativ aktiveras inte i stable-imagen utan ADR och testbevis.
+- Imported upstream history must never be rewritten.
+- Every downstream patch is separate, documented, and linked to a Winnux issue.
+- The patch specifies kernel versions, affected hardware, reproduction steps, and regression tests.
+- Status is `pending`, `submitted-upstream`, `accepted-upstream`, or `downstream-only`.
+- Remove the patch when the corresponding fix is present in the stable version in use.
+- Experimental kernel options are not enabled in the stable image without an ADR and test evidence.
 
-Hårdvarustatus är exakt en av: `certified`, `supported`, `limited`, `experimental`, `unsupported`, `unknown`. `certified` kräver fysisk testning av relevanta funktioner.
+Hardware status is exactly one of: `certified`, `supported`, `limited`, `experimental`, `unsupported`, `unknown`. `certified` requires physical testing of the relevant functions.
 
-Grafiktestning omfattar minst boot, grafisk inloggning, OpenGL, Vulkan, videodekodning, suspend/resume, flera skärmar, uppdatering, rollback och Secure Boot där det stöds.
+Graphics testing includes at least boot, graphical login, OpenGL, Vulkan, video decoding, suspend/resume, multiple displays, update, rollback, and Secure Boot where supported.
 
-## Tester och evidens
+## Tests and evidence
 
-Före pull request:
+Before a pull request:
 
-- kör formattering och statisk analys,
-- kör relevanta enhets- och integrationstester,
-- bygg berörd image eller paketleverans,
-- lägg till regressionstest för buggrättningar när det är praktiskt,
-- dokumentera tester som inte kunde köras.
+- run formatting and static analysis,
+- run relevant unit and integration tests,
+- build the affected image or package deliverable,
+- add a regression test for bug fixes when practical,
+- document tests that could not be run.
 
-Ändringar i kernel, boot, diskhantering, installerare, NVIDIA-moduler eller uppdateringssystem kräver dessutom QEMU/VM-test eller avsedd fysisk testmiljö. Simulerat eller antaget testresultat får aldrig rapporteras som utfört.
+Changes to the kernel, boot, disk management, installer, NVIDIA modules, or update system additionally require QEMU/VM testing or a designated physical test environment. Simulated or assumed test results must never be reported as results from tests that were actually run.
 
-## Säkerhet och hemligheter
+## Security and secrets
 
-- Läs inte `.env`, privata nycklar eller credential stores utan uttryckligt behov och godkännande.
-- Lägg aldrig API-nycklar, tokens, lösenord, certifikat eller personuppgifter i loggar, issues, commits eller pull requests.
-- Release- och Secure Boot-nycklar ska vara offline eller hårdvaruskyddade och är inte tillgängliga för agentprofiler.
-- Kör secret scanning på den exakta staged diffen före push.
-- Rapportera sårbarheter enligt `SECURITY.md` och publicera inte exploateringsdetaljer före samordnad disclosure.
+- Do not read `.env`, private keys, or credential stores without an explicit need and approval.
+- Never put API keys, tokens, passwords, certificates, or personal data in logs, issues, commits, or pull requests.
+- Release and Secure Boot keys must be offline or hardware-protected and are not available to agent profiles.
+- Run secret scanning on the exact staged diff before pushing.
+- Report vulnerabilities according to `SECURITY.md`, and do not publish exploit details before coordinated disclosure.
 
-## Dokumentation och ADR
+## Documentation and ADRs
 
-Betydande arkitekturbeslut dokumenteras under `docs/adr/` med kontext, beslut, alternativ, konsekvenser, säkerhets-/underhållspåverkan och status. README, tester och användardokumentation uppdateras tillsammans med beteendeförändringar.
+Significant architectural decisions are documented under `docs/adr/` with context, decision, alternatives, consequences, security/maintenance impact, and status. README, tests, and user documentation are updated together with behavioral changes.
 
-## Pull request-mall
+## Repository language
 
-Varje PR beskriver: problem, lösning, berörda komponenter, risker, utförda/ej utförda tester, testad hårdvara, rollbackplan, upstreamstatus och AI-användning.
+Repository documentation, README files, ADRs, code comments, commit messages, and pull request text are written in English. Swedish is used only in intentional product-localization resources and the tests that verify those localized strings.
+
+## Pull request template
+
+Every PR describes: problem, solution, affected components, risks, tests performed/not performed, tested hardware, rollback plan, upstream status, and AI usage.
 
 ## Definition of Done
 
-Arbetet är klart först när implementation eller dokumentation är färdig, relevanta tester passerar, säkerhets- och datarisker är bedömda, dokumentationen är uppdaterad, staged innehåll är fritt från hemligheter och kända begränsningar är dokumenterade.
+Work is complete only when the implementation or documentation is finished, relevant tests pass, security and data risks have been assessed, documentation is updated, staged content is free of secrets, and known limitations are documented.
 
-## Hermes-kontext
+## Hermes context
 
-Hermes 0.19.x laddar `AGENTS.md` från den aktuella arbetskatalogen. Starta därför Winnux-profiler från repositoryts rot. Om en profil avsiktligt startas i en underkatalog ska den katalogen ha en egen komplett `AGENTS.md`; anta inte automatiskt arv från rootfilen.
+Hermes 0.19.x loads `AGENTS.md` from the current working directory. Therefore, start Winnux profiles from the repository root. If a profile is intentionally started in a subdirectory, that directory must have its own complete `AGENTS.md`; do not automatically assume inheritance from the root file.
