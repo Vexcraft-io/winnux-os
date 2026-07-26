@@ -169,7 +169,7 @@ class QemuBootDefinitionTest(unittest.TestCase):
         self.assertEqual(command[1], "to-disk")
         self.assertIn("--format=qcow2", command)
         self.assertIn("--filesystem=ext4", command)
-        self.assertIn("--disk-size=8G", command)
+        self.assertIn("--disk-size=20G", command)
         self.assertIn("--target-transport=containers-storage", command)
         self.assertIn("--karg=systemd.unit=winnux-qemu-smoke.target", command)
         self.assertIn("--karg=winnux.qemu-smoke=1", command)

@@ -63,7 +63,7 @@ def build_disk_command(
         "to-disk",
         "--format=qcow2",
         "--filesystem=ext4",
-        "--disk-size=8G",
+        "--disk-size=20G",
         "--target-transport=containers-storage",
         "--memory=4096",
         "--vcpus=2",
