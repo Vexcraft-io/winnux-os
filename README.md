@@ -32,16 +32,18 @@ recovery, and evidence-backed compatibility.
 > not suitable for an ordinary user's primary computer and must not be used to
 > modify a real Windows, BitLocker, dual-boot, or personal-data disk.
 
-The current primary target is **x86-64, UEFI, and QEMU/KVM**. One automated
-headless boot and one graphical-greeter smoke path have passed under documented
-conditions. A logged-in Plasma desktop, update/rollback, Secure Boot, broad
-physical hardware, and production readiness remain unverified.
+The current primary target is **x86-64, UEFI, and QEMU/KVM**. Automated
+headless boot, graphical-greeter, and isolated Plasma Wayland session-process
+smoke paths have passed under documented conditions. A visually verified
+desktop and panel, update/rollback, Secure Boot, broad physical hardware, ISO
+installation, and production readiness remain unverified.
 
 Read the evidence:
 
 - [Minimal bootc image foundation](docs/testing/phase-3-image-foundation.md)
 - [Headless UEFI/KVM boot](docs/testing/phase-4-qemu-foundation.md)
 - [Graphical greeter smoke](docs/testing/phase-5-graphical-greeter-smoke.md)
+- [Isolated Plasma Wayland session smoke](docs/testing/phase-6-plasma-session-smoke.md)
 
 ## What Winnux is trying to solve
 
@@ -67,7 +69,7 @@ the first Developer Preview.
 | Area | Direction | Current evidence |
 | --- | --- | --- |
 | System image | Fedora bootc with digest-pinned inputs | Minimal OCI build and UEFI/KVM boot verified |
-| Desktop | KDE Plasma on Wayland | Package composition and greeter smoke verified; full session pending |
+| Desktop | KDE Plasma on Wayland | Isolated user, Wayland session type, `plasmashell`, and `kwin_wayland` processes verified in QEMU; visual desktop pending |
 | Applications | Plasma Discover and proposed Flatpak/Flathub trust model | Architecture documented; real image integration pending |
 | Updates | Atomic system deployments with retained previous deployment | Design and QEMU verification pending |
 | Winnux applications | QML, Kirigami, KI18n, documented system interfaces | Winnux Welcome source and tests exist |

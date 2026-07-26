@@ -118,3 +118,29 @@ RUN set -eu \
     && test -f /usr/lib/sysusers.d/winnux-try.conf \
     && id winnux >/dev/null \
     && bootc container lint
+
+# Kernel-argument-gated logged-in Plasma session smoke. The image contains no
+# test user or autologin configuration; the disposable QEMU guest creates them
+# only when winnux.plasma-session-smoke=1 is present.
+COPY images/base/files/usr/libexec/winnux-plasma-session-smoke-prepare /usr/libexec/winnux-plasma-session-smoke-prepare
+COPY images/base/files/usr/libexec/winnux-plasma-session-smoke /usr/libexec/winnux-plasma-session-smoke
+COPY images/base/files/usr/lib/systemd/system/winnux-plasma-session-smoke-prepare.service /usr/lib/systemd/system/winnux-plasma-session-smoke-prepare.service
+COPY images/base/files/usr/lib/systemd/system/winnux-plasma-session-smoke.service /usr/lib/systemd/system/winnux-plasma-session-smoke.service
+RUN set -eu \
+    && chmod 0755 \
+        /usr/libexec/winnux-plasma-session-smoke-prepare \
+        /usr/libexec/winnux-plasma-session-smoke \
+    && systemctl enable \
+        winnux-plasma-session-smoke-prepare.service \
+        winnux-plasma-session-smoke.service \
+    && test -x /usr/libexec/winnux-plasma-session-smoke-prepare \
+    && test -x /usr/libexec/winnux-plasma-session-smoke \
+    && grep -q 'ConditionKernelCommandLine=winnux.plasma-session-smoke=1' \
+        /usr/lib/systemd/system/winnux-plasma-session-smoke-prepare.service \
+    && grep -q 'ConditionKernelCommandLine=winnux.plasma-session-smoke=1' \
+        /usr/lib/systemd/system/winnux-plasma-session-smoke.service \
+    && if getent passwd winnux-smoke >/dev/null; then \
+        echo "reserved smoke user must not exist in the image" >&2; exit 1; \
+    fi \
+    && test ! -e /etc/plasmalogin.conf.d/90-winnux-plasma-session-smoke.conf \
+    && bootc container lint
