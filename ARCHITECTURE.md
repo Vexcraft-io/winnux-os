@@ -2,41 +2,41 @@
 
 ## Status
 
-Detta dokument beskriver målarkitekturen för den första Developer Preview. En komponent är inte produktionsgodkänd förrän dess ADR, build och testbevis är klara.
+This document describes the target architecture for the first Developer Preview. A component is not approved for production until its ADR, build, and test evidence are complete.
 
-## Lager
+## Layers
 
-1. **Kernel** — fastlåst stable/LTS-bas, Winnux-konfiguration och minsta möjliga patchkö i `winnux-kernel`.
-2. **Systemimage** — Fedora/bootc-baserad, reproducerbar och atomiskt uppdaterbar image i detta repository.
-3. **Hårdvaruvarianter** — AMD/Intel, NVIDIA open, framtida legacyvariant och recovery; gemensam bas ska maximeras.
-4. **Desktop** — KDE Plasma/Wayland samt Winnux-applikationer byggda med QML/Kirigami.
-5. **Systemtjänster** — små testbara Rusttjänster med dokumenterade D-Bus-gränssnitt och Polkit-policyer.
-6. **Data** — versionshanterad hårdvaru- och kompatibilitetsinformation med källa, testdatum och stödnivå.
-7. **Leverans** — CI bygger osignerade kandidater; betrodd separat releaseprocess producerar signerade artefakter.
+1. **Kernel** — pinned stable/LTS base, Winnux configuration, and the smallest possible patch queue in `winnux-kernel`.
+2. **System image** — Fedora/bootc-based, reproducible, and atomically updatable image in this repository.
+3. **Hardware variants** — AMD/Intel, NVIDIA open, a future legacy variant, and recovery; reuse of the common base must be maximized.
+4. **Desktop** — KDE Plasma/Wayland and Winnux applications built with QML/Kirigami.
+5. **System services** — small, testable Rust services with documented D-Bus interfaces and Polkit policies.
+6. **Data** — version-controlled hardware and compatibility information with source, test date, and support level.
+7. **Delivery** — CI builds unsigned candidates; a separate trusted release process produces signed artifacts.
 
-## Uppdatering och rollback
+## Updates and rollback
 
-Systemuppdateringar ska vara atomiska. En misslyckad uppdatering får inte skriva sönder föregående startbara deployment. Bootval, health check och rollback ska testas i QEMU innan fysisk testning.
+System updates must be atomic. A failed update must not corrupt the previous bootable deployment. Boot selection, health checks, and rollback must be tested in QEMU before physical testing.
 
-## Säkerhetsgränser
+## Security boundaries
 
-Agent- och CI-miljöer saknar produktions-, release- och Secure Boot-nycklar. Obetrodd kod byggs separat från signerande miljö. UI kör utan privilegier; privilegierade åtgärder går genom smala D-Bus-API:er och Polkit.
+Agent and CI environments do not have production, release, or Secure Boot keys. Untrusted code is built separately from the signing environment. The UI runs without privileges; privileged actions go through narrow D-Bus APIs and Polkit.
 
-## Repositorygränser
+## Repository boundaries
 
-- Kernelkällor och patchkö: `winnux-kernel`.
-- OS-komposition och images: `winnux-os`.
-- Agentprofiler och orkestrering: `winnux-agent-fleet`.
-- Desktop, installerare, databas och infrastruktur delas ut först när stabila gränssnitt finns; undvik för tidig repositorysplittring.
+- Kernel sources and patch queue: `winnux-kernel`.
+- OS composition and images: `winnux-os`.
+- Agent profiles and orchestration: `winnux-agent-fleet`.
+- Desktop, installer, database, and infrastructure are split out only when stable interfaces exist; avoid premature repository splitting.
 
-## Öppna beslut
+## Open decisions
 
-Följande kräver ADR och tracer-bullet-test:
+The following require an ADR and a tracer-bullet test:
 
-- exakt Fedora/bootc-bas och releasekadens,
-- vald stable/LTS-kernelversion,
-- imageverktyg och reproducerbarhetskrav,
-- partitionerings- och recoverydesign,
-- NVIDIA-variantstrategi,
-- Secure Boot- och signerande pipeline,
-- telemetripolicy (standard är ingen telemetri).
+- exact Fedora/bootc base and release cadence,
+- selected stable/LTS kernel version,
+- image tooling and reproducibility requirements,
+- partitioning and recovery design,
+- NVIDIA variant strategy,
+- Secure Boot and signing pipeline,
+- telemetry policy (the default is no telemetry).

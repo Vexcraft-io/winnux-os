@@ -1,21 +1,21 @@
 # Winnux Governance
 
-## Roller
+## Roles
 
-- **Projektägare** fastställer produktmål, varumärke och releasebeslut.
-- **Maintainers** granskar och integrerar arbete inom sina områden.
-- **Säkerhetsansvarig** hanterar privata sårbarhetsrapporter och releasegrindar.
-- **Releaseansvarig människa** godkänner, signerar och publicerar releaser.
-- **AI-agenter** kan planera, implementera, testa och granska inom givna behörigheter men äger inga releasebeslut.
+- **Project owner** establishes product goals, branding, and release decisions.
+- **Maintainers** review and integrate work within their areas.
+- **Security lead** handles private vulnerability reports and release gates.
+- **Human release lead** approves, signs, and publishes releases.
+- **AI agents** may plan, implement, test, and review within granted permissions but do not own any release decisions.
 
-## Beslut
+## Decisions
 
-Betydande, långlivade eller svåråterkalleliga tekniska beslut kräver ADR. Säkerhets-, integritets-, licens-, telemetri- och diskhanteringsbeslut kräver uttryckligt mänskligt godkännande.
+Significant, long-lived, or difficult-to-reverse technical decisions require an ADR. Security, privacy, licensing, telemetry, and disk-management decisions require explicit human approval.
 
 ## Separation of duties
 
-Den som implementerar en kritisk ändring ska inte vara enda granskare. Agenten som skapar en PR får inte själv slå samman den. Release- och signeringsmiljö är separerad från vanliga utvecklings- och CI-miljöer.
+The person who implements a critical change must not be its only reviewer. The agent that creates a PR may not merge it itself. Release and signing environments are separated from ordinary development and CI environments.
 
-## Öppenhet
+## Transparency
 
-Kända begränsningar, ej körda tester och kompatibilitetsproblem dokumenteras. Releasepress motiverar aldrig att testfel eller datarisker döljs.
+Known limitations, tests not run, and compatibility problems are documented. Release pressure never justifies concealing test failures or data risks.

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Winnux Welcome
+Name[sv]=Välkommen till Winnux
+GenericName=First-run setup
+GenericName[sv]=Första konfiguration
+Comment=Choose your Winnux language, region, and keyboard layout
+Comment[sv]=Välj språk, region och tangentbordslayout för Winnux
+Exec=winnux-welcome
+Icon=org.winnux.welcome
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true
+X-KDE-StartupNotify=true

@@ -9,6 +9,9 @@ Thumbs.db
 build/
 dist/
 output/
+/.cache/
+__pycache__/
+*.py[cod]
 *.iso
 *.raw
 *.qcow2
