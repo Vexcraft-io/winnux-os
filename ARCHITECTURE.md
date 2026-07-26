@@ -33,10 +33,11 @@ Agent and CI environments do not have production, release, or Secure Boot keys. 
 
 The following require an ADR and a tracer-bullet test:
 
-- exact Fedora/bootc base and release cadence,
-- selected stable/LTS kernel version,
-- image tooling and reproducibility requirements,
+- exact Fedora/bootc base and release cadence (see Proposed [ADR 0002](docs/adr/0002-system-image-base.md)),
+- selected stable/LTS kernel version (`winnux-kernel`),
+- image tooling and reproducibility requirements after desktop packages,
 - partitioning and recovery design,
 - NVIDIA variant strategy,
 - Secure Boot and signing pipeline,
-- telemetry policy (the default is no telemetry).
+- telemetry policy (the default is no telemetry),
+- desktop product, default applications, and image graphics baseline (see Proposed [ADR 0005](docs/adr/0005-desktop-and-image-baseline.md) and [Phase 5 decision package](docs/product/PHASE-5-DESKTOP-DECISIONS.md)).
