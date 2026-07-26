@@ -64,7 +64,7 @@ This approach is well understood but does not match the selected atomic update a
 
 ## Security and data-protection impact
 
-This vertical only builds an OCI image. It does not run `bootc install`, use partitioning tools, or write to block devices. Future QEMU installation tests may use only explicitly created virtual test disks.
+The image build itself only creates an OCI image. The Phase 4 harness may run `bootc install to-disk` only through bcvk against a harness-created temporary qcow2. It rejects symlinks, special files, paths outside its runtime directory, and any silent fallback from KVM. No physical host block device may be passed to bcvk or QEMU.
 
 ## Maintenance
 
@@ -81,6 +81,10 @@ Before this ADR can move to Accepted, at least the following are required:
 5. automated x86-64 UEFI boot in QEMU/KVM,
 6. documented boot logs and limitations.
 
-At the time this ADR was created, OCI base lint had been verified, but **no QEMU boot**, graphical login, update, or rollback had been completed for the Winnux image.
+At the time this ADR was created, OCI base lint had been verified, but no QEMU boot, graphical login, update, or rollback had been completed for the Winnux image.
 
 Two rootless `--no-cache` builds for `linux/amd64` with a fixed epoch were verified on 2026-07-25. They produced the same image ID `281e6a3a2160c0c5a74526d1ca9fe37c05b2b304e033465b539aecf31a057f24`, identical RootFS layers, and identical created metadata. This evidence applies to the minimal vertical without additional DNF packages. Reproducibility must be measured again when packages or other artifacts are added.
+
+On 2026-07-26, the current minimal image completed one automated headless x86-64 UEFI boot under QEMU/KVM. OVMF loaded GRUB, Linux reached `multi-user.target`, the kernel-argument-gated Winnux marker was observed on the serial console, and systemd completed an ACPI S5 shutdown. The first attempt was rejected because the marker was not observable; it was not reported as boot success. Full evidence and checksums are recorded in [`docs/testing/phase-4-qemu-foundation.md`](../testing/phase-4-qemu-foundation.md).
+
+This result supplies evidence for items 5 and 6 above, but the ADR remains Proposed pending human architecture review. Graphical login, Secure Boot, update, rollback, and physical hardware remain unverified.

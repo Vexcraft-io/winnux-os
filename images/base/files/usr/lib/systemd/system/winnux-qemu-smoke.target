@@ -1,0 +1,5 @@
+[Unit]
+Description=Winnux QEMU smoke boot target
+Requires=multi-user.target winnux-qemu-smoke.service
+After=multi-user.target winnux-qemu-smoke.service
+AllowIsolate=yes

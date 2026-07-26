@@ -1,0 +1,12 @@
+[Unit]
+Description=Winnux QEMU UEFI smoke marker
+Documentation=file:/usr/lib/winnux-release
+ConditionKernelCommandLine=winnux.qemu-smoke=1
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/echo WINNUX_QEMU_UEFI_BOOT_OK release=0.1 class=developer-preview
+ExecStart=/usr/bin/systemctl --no-block poweroff
+StandardOutput=journal+console
+StandardError=journal+console

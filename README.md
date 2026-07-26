@@ -81,7 +81,7 @@ Read before working:
 
 The visual baseline is documented in [Winnux Brand Asset Inventory](docs/brand/ASSET-INVENTORY.md), and its use is governed by [Winnux Visual Asset Policy](assets/brand/ASSET-POLICY.md). The project owner has approved use within Winnux, but formal trademark/similarity review and technical verification remain outstanding before public release.
 
-The first technical goal is a reproducible, unsigned Developer Preview that boots in QEMU. This is not the same as a public stable release.
+The minimal image tracer bullet has completed one documented headless UEFI/KVM boot. Graphical desktop, Secure Boot, update/rollback, physical hardware, and release readiness remain unverified; see the [Phase 4 QEMU evidence](docs/testing/phase-4-qemu-foundation.md). This is not the same as a public stable release.
 
 ## Hardware support
 
