@@ -20,7 +20,8 @@ EXPECTED_BASE_MANIFEST_DIGEST = (
     "sha256:2162e41f1678b7ed289135354be661c3ef96712fcf6ff82a6e41682888dd6c7c"
 )
 EXPECTED_DESCRIPTION = (
-    "Minimal Winnux bootc image foundation; not a complete or boot-verified operating system"
+    "Winnux 0.1 Developer Preview bootc image with Plasma/Wayland desktop packages; "
+    "graphical login and hardware support are not verified by the image definition alone"
 )
 QUOTED_VALUE_PATTERN = re.compile(r'"(?:[^"\\]|\\["\\$`])*"')
 UNQUOTED_VALUE_PATTERN = re.compile(r"[A-Za-z0-9._+:/-]*")
@@ -125,6 +126,14 @@ def main() -> int:
         labels.get("org.winnux.base.digest") == EXPECTED_BASE_INDEX_DIGEST,
         "Winnux base digest label is invalid",
     )
+    require(
+        labels.get("org.winnux.desktop-session") == "plasma-wayland",
+        "Winnux desktop session label is invalid",
+    )
+    require(
+        labels.get("org.winnux.display-manager") == "plasmalogin",
+        "Winnux display manager label is invalid",
+    )
 
     release = parse_key_values(
         run("podman", "run", "--rm", image, "cat", "/usr/lib/winnux-release").stdout
@@ -137,6 +146,62 @@ def main() -> int:
     require(os_release.get("ID") == "fedora", "base operating system ID is not fedora")
     require(os_release.get("VERSION_ID") == "44", "base operating system version is not 44")
 
+    session = parse_key_values(
+        run(
+            "podman",
+            "run",
+            "--rm",
+            image,
+            "cat",
+            "/usr/lib/winnux/desktop-session.env",
+        ).stdout
+    )
+    require(
+        session.get("WINNUX_APPROVED_SESSION") == "plasma.desktop",
+        "approved session is not plasma.desktop",
+    )
+    require(
+        session.get("WINNUX_APPROVED_SESSION_TYPE") == "wayland",
+        "approved session type is not wayland",
+    )
+    require(
+        session.get("WINNUX_DISPLAY_MANAGER") == "plasmalogin",
+        "display manager metadata is not plasmalogin",
+    )
+    require(
+        session.get("WINNUX_DEFAULT_TARGET") == "graphical.target",
+        "default target metadata is not graphical.target",
+    )
+
+    default_target = run(
+        "podman",
+        "run",
+        "--rm",
+        image,
+        "readlink",
+        "-f",
+        "/etc/systemd/system/default.target",
+    ).stdout.strip()
+    require(
+        default_target.endswith("/graphical.target"),
+        f"default target is not graphical.target: {default_target}",
+    )
+
+    for package in (
+        "plasma-desktop",
+        "plasma-login-manager",
+        "firefox",
+        "mesa-dri-drivers",
+    ):
+        run("podman", "run", "--rm", image, "rpm", "-q", package)
+
+    for package in ("sddm", "plasma-workspace-x11", "nvidia-gpu-firmware"):
+        try:
+            run("podman", "run", "--rm", image, "rpm", "-q", package)
+        except VerificationError:
+            continue
+        raise VerificationError(f"excluded package is installed: {package}")
+
     lint = run("podman", "run", "--rm", image, "bootc", "container", "lint")
     require(
         "Checks passed:" in lint.stdout,
@@ -146,7 +211,8 @@ def main() -> int:
     print(
         "IMAGE_VERIFY_PASS "
         f"image={image} arch=amd64 release=0.1 class=developer-preview "
-        "base=fedora44 bootc_lint=pass"
+        "base=fedora44 desktop=plasma-wayland display-manager=plasmalogin "
+        "bootc_lint=pass"
     )
     return 0
 

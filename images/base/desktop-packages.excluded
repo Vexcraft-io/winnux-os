@@ -1,0 +1,27 @@
+# Packages that must not be installed by the default AMD/Intel desktop image build.
+# One package name per line. Comments start with #.
+# Product intent: docs/image/manifests/winnux-0.1-desktop-packages.md
+
+# Login manager fallback (not default greeter)
+sddm
+sddm-kcm
+
+# Plasma X11 session path (not a supported 0.1 session)
+plasma-workspace-x11
+
+# Large office suite deferred from 0.1 base image
+libreoffice
+libreoffice-core
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+
+# NVIDIA default-image boundary
+nvidia-gpu-firmware
+
+# Snap backend not selected
+plasma-discover-snap
+
+# Competing first-run experience (Winnux Welcome is the product path)
+plasma-welcome
+plasma-welcome-fedora
