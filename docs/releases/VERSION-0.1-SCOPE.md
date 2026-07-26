@@ -101,7 +101,21 @@ The completed 0.1 image must have a single clear default solution for:
 - archives and ZIP files,
 - graphical application installation.
 
-An office suite may be included when image, document-format, and update tests show that it fits within 0.1 without weakening the exit gate. Exact application choices are decided in a separate dependency and product decision.
+The proposed Flatpak, Flathub, and Plasma Discover distribution model is
+documented in [ADR 0003](../adr/0003-flatpak-flathub-app-distribution.md).
+It is not a binding 0.1 decision until that ADR has passed independent and
+human review. The implementation must not begin by treating the proposal as
+accepted. A dedicated Winnux Store remains a later product investment and is
+not part of 0.1.
+
+An office suite may be included when image, document-format, and update
+tests show that it fits within 0.1 without weakening the exit gate. Exact
+application choices are decided in a separate dependency and product
+decision. A curated catalog of recommended applications ("Winnux
+Essentials") is maintained in
+[docs/product/winnux-essentials-catalog.md](../product/winnux-essentials-catalog.md)
+as curation input for the future Winnux Store; catalog entries are not
+evidence that an application works on Winnux.
 
 ### 6. Atomic update and rollback
 
