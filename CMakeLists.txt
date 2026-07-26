@@ -13,6 +13,11 @@ if(BUILD_TESTING)
         COMMAND ${Python3_EXECUTABLE}
             ${CMAKE_SOURCE_DIR}/tests/image/test_image_definition.py
     )
+    add_test(
+        NAME winnux-boot.foundation-contract
+        COMMAND ${Python3_EXECUTABLE}
+            ${CMAKE_SOURCE_DIR}/tests/boot/test_qemu_boot_definition.py
+    )
 endif()
 
 add_subdirectory(apps/winnux-welcome)

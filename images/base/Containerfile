@@ -9,6 +9,8 @@ LABEL org.opencontainers.image.title="Winnux Developer Preview" \
       org.winnux.base.digest="sha256:19a98766eb2c6ecc30aafd2d8fe1e0ae3b05f6030dca9d9c063a10df26792820"
 
 COPY images/base/files/usr/lib/winnux-release /usr/lib/winnux-release
+COPY images/base/files/usr/lib/systemd/system/winnux-qemu-smoke.service /usr/lib/systemd/system/winnux-qemu-smoke.service
+COPY images/base/files/usr/lib/systemd/system/winnux-qemu-smoke.target /usr/lib/systemd/system/winnux-qemu-smoke.target
 
 RUN test "$(. /usr/lib/winnux-release; printf '%s' "$WINNUX_RELEASE_CLASS")" = "developer-preview" \
     && bootc container lint
