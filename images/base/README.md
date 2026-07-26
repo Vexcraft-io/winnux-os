@@ -1,18 +1,26 @@
-# Winnux minimal bootc image foundation
+# Winnux bootc image foundation (desktop package vertical)
 
-This is a tracer bullet for the Winnux 0.1 system image. It is not a complete Linux distribution. The current minimal image has completed one documented headless UEFI/KVM boot; this does not verify a graphical Winnux product or physical hardware.
+This is the Winnux 0.1 system image definition. It is a Developer Preview composition, not a certified operating system. A successful image build or headless UEFI smoke boot does not verify graphical login, Plasma session quality, hardware acceleration, or physical devices.
 
 ## Scope
 
 The current vertical:
 
-- is based on a digest-pinned Fedora 44 bootc image,
+- is based on a digest-pinned Fedora 44 bootc image (ADR 0002),
 - adds machine-readable Winnux Developer Preview metadata,
 - leaves the Fedora `os-release` unchanged,
+- installs an explicit Plasma/Wayland desktop package set from `desktop-packages.required`,
+- refuses the excluded package set in `desktop-packages.excluded` as a build contract,
+- enables Plasma Login Manager (`plasmalogin.service`) and `graphical.target` as the normal default,
+- keeps the kernel-argument-gated `winnux-qemu-smoke.target` available and not the normal default,
+- records the approved Wayland session metadata in `/usr/lib/winnux/desktop-session.env`,
 - runs `bootc container lint`,
-- contains a kernel-argument-gated QEMU smoke target that is not enabled for normal boot,
-- installs no additional packages,
 - contains no installer or disk-management logic.
+
+Product decisions for this package set are in:
+
+- [`docs/adr/0005-desktop-and-image-baseline.md`](../../docs/adr/0005-desktop-and-image-baseline.md) (Proposed)
+- [`docs/image/manifests/winnux-0.1-desktop-packages.md`](../../docs/image/manifests/winnux-0.1-desktop-packages.md)
 
 ## Build and verify
 
@@ -22,19 +30,29 @@ From the repository root:
 scripts/build-base-image.sh
 ```
 
-The script builds `localhost/winnux-base:0.1-dev` explicitly for `linux/amd64` with `--pull=never`, then runs static contract tests and runtime verification. The exact digest-pinned base image must therefore already exist in local Podman storage. Otherwise, the script stops with an explicit pull command.
+The script runs static image definition contracts (including desktop package contracts), builds `localhost/winnux-base:0.1-dev` explicitly for `linux/amd64` with `--pull=never`, then runs runtime verification. The exact digest-pinned base image must already exist in local Podman storage. Otherwise, the script stops with an explicit pull command.
 
-For a clean two-build comparison:
+Desktop package installation requires network access to Fedora repositories during `podman build`. Do not replace the explicit package list with a general `dnf update`.
+
+Static contracts without a full rebuild:
+
+```bash
+python3 tests/image/test_image_definition.py
+python3 tests/image/test_desktop_definition.py
+python3 tests/boot/test_qemu_boot_definition.py
+```
+
+For a clean two-build comparison after package changes:
 
 ```bash
 scripts/check-image-reproducibility.sh
 ```
 
-The build script uses a fixed epoch and rewrites layer timestamps. The check script rejects identical user-supplied references and saves an independent inspection snapshot immediately after each build. The snapshots must have identical image IDs, RootFS layers, and created metadata.
+The build script uses a fixed epoch and rewrites layer timestamps. Reproducibility must be re-measured after desktop package additions; Phase 3 minimal-image evidence does not cover this composition.
 
-## QEMU/UEFI smoke test
+## QEMU/UEFI headless smoke test
 
-After building the local image, run the fail-closed harness with a new evidence directory:
+After building the local image, run the fail-closed headless harness with a new evidence directory:
 
 ```bash
 mkdir -p build/phase4-evidence
@@ -42,17 +60,22 @@ python3 scripts/run_qemu_uefi_smoke.py \
   --evidence-directory build/phase4-evidence/manual-run
 ```
 
-The harness requires KVM, QEMU, qemu-img, bcvk, and OVMF. It creates only temporary writable VM files, disables networking, requires the exact Winnux serial marker, and removes the virtual disk after the run. It refuses to overwrite an existing evidence directory.
+The harness requires KVM, QEMU, qemu-img, bcvk, and OVMF. It creates only temporary writable VM files, disables networking, requires the exact Winnux serial marker on the smoke target, and removes the virtual disk after the run. It refuses to overwrite an existing evidence directory.
 
-The first successful evidence run and its limitations are documented in [`docs/testing/phase-4-qemu-foundation.md`](../../docs/testing/phase-4-qemu-foundation.md).
+Headless smoke success after desktop packages only proves that the larger image still reaches multi-user smoke markers when the smoke kernel arguments are used. It does not prove the greeter or Plasma session.
 
-## Explicitly not verified
+## Explicitly not verified by this definition alone
 
-- no KDE Plasma or graphical login,
-- no Winnux Welcome application inside the image,
-- no Secure Boot,
-- no update or rollback,
-- no physical hardware,
-- no installer or disk operations.
+- graphical login appears,
+- Plasma Wayland session starts with the approved panel layout,
+- OpenGL, Vulkan, or VA-API acceleration works,
+- Winnux Welcome runs inside the image,
+- Secure Boot,
+- update or rollback,
+- physical hardware support of any class other than `unknown`,
+- installer or disk operations.
 
-The proposed architecture decision is documented in [`docs/adr/0002-system-image-base.md`](../../docs/adr/0002-system-image-base.md).
+## Related ADRs
+
+- [`docs/adr/0002-system-image-base.md`](../../docs/adr/0002-system-image-base.md) — Fedora bootc base (Proposed)
+- [`docs/adr/0005-desktop-and-image-baseline.md`](../../docs/adr/0005-desktop-and-image-baseline.md) — desktop and graphics package baseline (Proposed)

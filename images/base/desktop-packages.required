@@ -1,0 +1,116 @@
+# Winnux 0.1 AMD/Intel Developer Preview desktop packages (REQUIRED + selected RECOMMENDED).
+# One package name per line. Comments start with #.
+# Source of product intent: docs/image/manifests/winnux-0.1-desktop-packages.md
+# Exact NEVRAs are resolved at image build time; names are the contract.
+
+# Session, compositor, desktop shell
+plasma-desktop
+plasma-workspace
+plasma-workspace-common
+kwin
+kscreen
+kscreenlocker
+polkit-kde
+plasma-breeze
+breeze-icon-theme
+kf6-breeze-icons
+breeze-cursor-theme
+breeze-gtk-gtk3
+breeze-gtk-gtk4
+qqc2-breeze-style
+qt6-qtwayland
+xorg-x11-server-Xwayland
+kf6-kirigami
+kf6-kirigami-addons
+
+# Graphical login (Plasma Login Manager; not SDDM)
+plasma-login-manager
+kcm-plasmalogin
+kde-settings-plasmalogin
+
+# Panel-related system integration
+plasma-nm
+NetworkManager
+NetworkManager-wifi
+NetworkManager-bluetooth
+plasma-pa
+pipewire
+pipewire-pulseaudio
+wireplumber
+powerdevil
+bluedevil
+bluez
+firewalld
+udisks2
+
+# Default applications
+firefox
+firefox-langpacks
+dolphin
+okular
+gwenview
+dragon
+elisa-player
+kwrite
+spectacle
+ark
+
+# Discover + Flatpak infrastructure
+plasma-discover
+plasma-discover-flatpak
+plasma-discover-notifier
+flatpak
+flatpak-libs
+flatpak-session-helper
+flatpak-selinux
+fedora-flathub-remote
+flatpak-kcm
+
+# Mesa, Vulkan, video decode
+mesa-dri-drivers
+mesa-libGL
+mesa-libEGL
+mesa-libgbm
+mesa-filesystem
+mesa-vulkan-drivers
+vulkan-loader
+libva
+libva-intel-media-driver
+
+# Firmware and microcode
+linux-firmware
+linux-firmware-whence
+amd-gpu-firmware
+intel-gpu-firmware
+microcode_ctl
+fwupd
+
+# Fonts and languages
+default-fonts-core-sans
+default-fonts-core-mono
+default-fonts-core-serif
+default-fonts-core-emoji
+default-fonts-core-math
+liberation-fonts-all
+langpacks-en
+langpacks-sv
+
+# Accessibility
+orca
+at-spi2-core
+speech-dispatcher
+speech-dispatcher-espeak-ng
+espeak-ng
+
+# Boot splash
+plymouth
+plymouth-core-libs
+plymouth-graphics-libs
+plymouth-plugin-two-step
+plymouth-plugin-label
+plymouth-theme-spinner
+plymouth-scripts
+
+# Developer Preview virtual convenience
+qemu-guest-agent
+spice-vdagent

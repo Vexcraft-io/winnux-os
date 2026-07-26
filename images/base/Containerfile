@@ -2,15 +2,40 @@ FROM quay.io/fedora/fedora-bootc@sha256:19a98766eb2c6ecc30aafd2d8fe1e0ae3b05f603
 
 LABEL org.opencontainers.image.title="Winnux Developer Preview" \
       org.opencontainers.image.version="0.1" \
-      org.opencontainers.image.description="Minimal Winnux bootc image foundation; not a complete or boot-verified operating system" \
+      org.opencontainers.image.description="Winnux 0.1 Developer Preview bootc image with Plasma/Wayland desktop packages; graphical login and hardware support are not verified by the image definition alone" \
       org.opencontainers.image.base.name="quay.io/fedora/fedora-bootc" \
       org.opencontainers.image.base.digest="sha256:2162e41f1678b7ed289135354be661c3ef96712fcf6ff82a6e41682888dd6c7c" \
       org.winnux.release-class="developer-preview" \
-      org.winnux.base.digest="sha256:19a98766eb2c6ecc30aafd2d8fe1e0ae3b05f6030dca9d9c063a10df26792820"
+      org.winnux.base.digest="sha256:19a98766eb2c6ecc30aafd2d8fe1e0ae3b05f6030dca9d9c063a10df26792820" \
+      org.winnux.desktop-session="plasma-wayland" \
+      org.winnux.display-manager="plasmalogin"
 
 COPY images/base/files/usr/lib/winnux-release /usr/lib/winnux-release
+COPY images/base/files/usr/lib/winnux/desktop-session.env /usr/lib/winnux/desktop-session.env
 COPY images/base/files/usr/lib/systemd/system/winnux-qemu-smoke.service /usr/lib/systemd/system/winnux-qemu-smoke.service
 COPY images/base/files/usr/lib/systemd/system/winnux-qemu-smoke.target /usr/lib/systemd/system/winnux-qemu-smoke.target
+COPY images/base/desktop-packages.required /usr/share/winnux/desktop-packages.required
+COPY images/base/desktop-packages.excluded /usr/share/winnux/desktop-packages.excluded
 
-RUN test "$(. /usr/lib/winnux-release; printf '%s' "$WINNUX_RELEASE_CLASS")" = "developer-preview" \
+# Install an explicit package set only. Do not refresh or upgrade the whole system.
+# install_weak_deps=False limits unreviewed weak dependency drift.
+# Package names come only from desktop-packages.required (word-split intentionally).
+# nvidia-gpu-firmware may be present on the Fedora bootc base; remove it so the
+# AMD/Intel Developer Preview image matches the excluded-package contract.
+RUN set -eu \
+    && packages=$(grep -E '^[A-Za-z0-9]' /usr/share/winnux/desktop-packages.required | tr '\n' ' ') \
+    && test -n "$packages" \
+    && dnf -y install --setopt=install_weak_deps=False $packages \
+    && dnf -y remove nvidia-gpu-firmware \
+    && dnf clean all \
+    && rm -rf /var/cache/libdnf5 /var/log/dnf5.log* /run/dnf \
+    && systemctl enable plasmalogin.service \
+    && systemctl set-default graphical.target \
+    && test "$(. /usr/lib/winnux-release; printf '%s' "$WINNUX_RELEASE_CLASS")" = "developer-preview" \
+    && test -f /usr/lib/winnux/desktop-session.env \
+    && grep -q 'WINNUX_APPROVED_SESSION_TYPE=wayland' /usr/lib/winnux/desktop-session.env \
+    && if rpm -q sddm >/dev/null 2>&1; then echo "excluded package installed: sddm" >&2; exit 1; fi \
+    && if rpm -q plasma-workspace-x11 >/dev/null 2>&1; then echo "excluded package installed: plasma-workspace-x11" >&2; exit 1; fi \
+    && if rpm -q nvidia-gpu-firmware >/dev/null 2>&1; then echo "excluded package installed: nvidia-gpu-firmware" >&2; exit 1; fi \
+    && test -f /usr/share/wayland-sessions/plasma.desktop \
     && bootc container lint
