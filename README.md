@@ -56,7 +56,7 @@ The architecture is planned and must be verified through reproducible builds and
 - **Winnux Migrate** — migration from Windows.
 - **Winnux Bridge** — verified Windows applications.
 - **Winnux Gaming** — Steam, Proton, and game compatibility.
-- **Winnux Store** — application store.
+- **Winnux Store** — curated application store built on Flatpak and Flathub (see [ADR 0003](docs/adr/0003-flatpak-flathub-app-distribution.md); 0.1 uses Plasma Discover with the Flatpak backend).
 - **Winnux Repair** — diagnostics and recovery.
 - **[Winnux Welcome](apps/winnux-welcome/README.md)** — the first executable vertical slice for language and region selection during initial setup.
 
