@@ -84,7 +84,37 @@ Safety contract highlights:
 - emulated VGA display device with `-display none` for CI-friendly collection,
 - success requires ordered serial markers for the Plasma Wayland session file, active display manager, greeter smoke marker, and controlled ACPI S5 shutdown.
 
-Passing this test proves greeter/display-manager progress markers only. It does **not** prove a logged-in Plasma desktop, panel layout, OpenGL, Vulkan, VA-API, or physical hardware.
+Passing this test proves greeter progress, a Plasma session for the trial user, and that Winnux Welcome is installed. It does **not** prove panel branding quality, OpenGL, Vulkan, VA-API, or physical hardware.
+
+## Interactive desktop try (human)
+
+For a hands-on Developer Preview session over localhost VNC:
+
+```bash
+scripts/build-base-image.sh localhost/winnux-base:0.1-dev
+scripts/run_qemu_desktop_try.py \
+  --evidence-directory build/try-desktop/run-1 \
+  --vnc 127.0.0.1:5901
+```
+
+Optional usermode networking:
+
+```bash
+scripts/run_qemu_desktop_try.py \
+  --evidence-directory build/try-desktop/run-2 \
+  --vnc 127.0.0.1:5901 \
+  --network user
+```
+
+Trial account (Developer Preview only):
+
+- username: `winnux`
+- password: `winnux`
+- autologin is enabled for convenience
+
+Connect a VNC client to `127.0.0.1:5901`. Press Ctrl+C in the harness terminal to stop the VM and delete the temporary disk.
+
+This is **not** an installer for a real computer disk. See `/usr/share/doc/winnux/DEVELOPER-PREVIEW-TRY.txt` inside the image.
 
 ## Explicitly not verified by this definition alone
 

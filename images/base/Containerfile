@@ -1,3 +1,32 @@
+# Build Winnux Welcome for inclusion in the desktop image.
+FROM registry.fedoraproject.org/fedora@sha256:a2383763c3f25bb4fd4f806d5d2d004ca02589c331e5e94235da1289eb7de633 AS welcome-builder
+
+RUN dnf --assumeyes --setopt=install_weak_deps=False install \
+        cmake \
+        extra-cmake-modules \
+        gcc-c++ \
+        gettext \
+        ninja-build \
+        kf6-kconfig-devel \
+        kf6-ki18n-devel \
+        kf6-kirigami-devel \
+        qt6-qtbase-devel \
+        qt6-qtdeclarative-devel \
+    && dnf clean all
+
+ENV PATH="/usr/lib64/qt6/bin:${PATH}"
+WORKDIR /src
+
+COPY CMakeLists.txt /src/CMakeLists.txt
+COPY apps/winnux-welcome /src/apps/winnux-welcome
+COPY assets/brand/transparent /src/assets/brand/transparent
+
+RUN cmake -S /src -B /src/build -G Ninja \
+        -DBUILD_TESTING=OFF \
+        -DCMAKE_INSTALL_PREFIX=/usr \
+    && cmake --build /src/build \
+    && DESTDIR=/welcome-root cmake --install /src/build
+
 FROM quay.io/fedora/fedora-bootc@sha256:19a98766eb2c6ecc30aafd2d8fe1e0ae3b05f6030dca9d9c063a10df26792820
 
 LABEL org.opencontainers.image.title="Winnux Developer Preview" \
@@ -8,7 +37,8 @@ LABEL org.opencontainers.image.title="Winnux Developer Preview" \
       org.winnux.release-class="developer-preview" \
       org.winnux.base.digest="sha256:19a98766eb2c6ecc30aafd2d8fe1e0ae3b05f6030dca9d9c063a10df26792820" \
       org.winnux.desktop-session="plasma-wayland" \
-      org.winnux.display-manager="plasmalogin"
+      org.winnux.display-manager="plasmalogin" \
+      org.winnux.try-account="winnux"
 
 COPY images/base/files/usr/lib/winnux-release /usr/lib/winnux-release
 COPY images/base/files/usr/lib/winnux/desktop-session.env /usr/lib/winnux/desktop-session.env
@@ -40,8 +70,7 @@ RUN set -eu \
     && test -f /usr/share/wayland-sessions/plasma.desktop \
     && bootc container lint
 
-# Kernel-argument-gated graphical greeter smoke units. Kept in a later layer so
-# package installation remains cacheable when only the smoke probe changes.
+# Kernel-argument-gated graphical greeter / session smoke units.
 COPY images/base/files/usr/libexec/winnux-graphical-smoke /usr/libexec/winnux-graphical-smoke
 COPY images/base/files/usr/lib/systemd/system/winnux-graphical-smoke.service /usr/lib/systemd/system/winnux-graphical-smoke.service
 RUN set -eu \
@@ -51,4 +80,41 @@ RUN set -eu \
     && test -f /usr/lib/systemd/system/winnux-graphical-smoke.service \
     && grep -q 'ConditionKernelCommandLine=winnux.graphical-smoke=1' \
         /usr/lib/systemd/system/winnux-graphical-smoke.service \
+    && bootc container lint
+
+# Desktop product files: layout, look-and-feel, try account, Welcome autostart, docs.
+COPY images/base/files/usr/share/plasma/layout-templates/org.winnux.desktop.defaultPanel \
+    /usr/share/plasma/layout-templates/org.winnux.desktop.defaultPanel
+COPY images/base/files/usr/share/plasma/look-and-feel/org.winnux.desktop \
+    /usr/share/plasma/look-and-feel/org.winnux.desktop
+COPY images/base/files/etc/xdg/kdeglobals /etc/xdg/kdeglobals
+COPY images/base/files/etc/plasmalogin.conf.d/10-winnux-developer-preview.conf \
+    /etc/plasmalogin.conf.d/10-winnux-developer-preview.conf
+COPY images/base/files/etc/xdg/autostart/org.winnux.welcome.desktop \
+    /etc/xdg/autostart/org.winnux.welcome.desktop
+COPY images/base/files/usr/share/doc/winnux/DEVELOPER-PREVIEW-TRY.txt \
+    /usr/share/doc/winnux/DEVELOPER-PREVIEW-TRY.txt
+COPY --from=welcome-builder /welcome-root/ /
+
+# Developer Preview trial account for QEMU/manual testing only.
+# Password is intentionally weak and documented; not a production identity model.
+COPY images/base/files/usr/lib/sysusers.d/winnux-try.conf /usr/lib/sysusers.d/winnux-try.conf
+# bootc images use /home -> var/home. Create the writable home root first.
+RUN set -eu \
+    && mkdir -p /var/spool/mail /var/mail /var/home \
+    && if ! id winnux >/dev/null 2>&1; then \
+         useradd -m -U -s /bin/bash -d /var/home/winnux \
+           -c 'Winnux Developer Preview' winnux; \
+       fi \
+    && mkdir -p /var/home/winnux \
+    && cp -a /etc/skel/. /var/home/winnux/ 2>/dev/null || true \
+    && chown -R winnux:winnux /var/home/winnux \
+    && printf '%s\n' 'winnux:winnux' | chpasswd \
+    && test -x /usr/bin/winnux-welcome \
+    && test -f /usr/share/applications/org.winnux.welcome.desktop \
+    && test -f /usr/share/plasma/layout-templates/org.winnux.desktop.defaultPanel/contents/layout.js \
+    && test -f /usr/share/plasma/look-and-feel/org.winnux.desktop/metadata.json \
+    && test -f /etc/plasmalogin.conf.d/10-winnux-developer-preview.conf \
+    && test -f /usr/lib/sysusers.d/winnux-try.conf \
+    && id winnux >/dev/null \
     && bootc container lint

@@ -195,6 +195,36 @@ def main() -> int:
     ):
         run("podman", "run", "--rm", image, "rpm", "-q", package)
 
+    run("podman", "run", "--rm", image, "test", "-x", "/usr/bin/winnux-welcome")
+    run(
+        "podman",
+        "run",
+        "--rm",
+        image,
+        "test",
+        "-f",
+        "/usr/share/applications/org.winnux.welcome.desktop",
+    )
+    run("podman", "run", "--rm", image, "id", "winnux")
+    run(
+        "podman",
+        "run",
+        "--rm",
+        image,
+        "test",
+        "-f",
+        "/etc/plasmalogin.conf.d/10-winnux-developer-preview.conf",
+    )
+    run(
+        "podman",
+        "run",
+        "--rm",
+        image,
+        "test",
+        "-f",
+        "/usr/share/plasma/layout-templates/org.winnux.desktop.defaultPanel/contents/layout.js",
+    )
+
     for package in ("sddm", "plasma-workspace-x11", "nvidia-gpu-firmware"):
         try:
             run("podman", "run", "--rm", image, "rpm", "-q", package)

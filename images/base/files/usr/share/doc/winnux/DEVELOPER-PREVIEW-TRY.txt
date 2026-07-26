@@ -1,0 +1,50 @@
+Winnux 0.1 Developer Preview — how to try in QEMU
+=================================================
+
+This image is a Developer Preview. It is not production-ready and is not
+approved for installation on a real personal computer disk.
+
+Built-in trial account (QEMU / isolated test VMs only)
+------------------------------------------------------
+Username: winnux
+Password: winnux
+
+Autologin is enabled for this Developer Preview so the desktop appears without
+typing credentials in the greeter. Change or remove this before any broader use.
+
+Recommended try path
+--------------------
+From a development machine with KVM and the local image:
+
+  scripts/build-base-image.sh localhost/winnux-base:0.1-dev
+  scripts/run_qemu_desktop_try.py \
+    --evidence-directory build/try-desktop/run-1 \
+    --vnc 127.0.0.1:5901
+
+Then connect a VNC client to 127.0.0.1:5901.
+
+Optional usermode networking (explicit):
+
+  scripts/run_qemu_desktop_try.py \
+    --evidence-directory build/try-desktop/run-2 \
+    --vnc 127.0.0.1:5901 \
+    --network user
+
+What you should see
+-------------------
+- Plasma Login Manager briefly, then autologin to user winnux
+- Plasma Wayland desktop with a classic bottom panel
+- Winnux Welcome on first graphical session (Developer Preview warning)
+- Firefox, Dolphin, Discover and other defaults in the menu
+
+What this does NOT prove
+------------------------
+- Safe installation next to Windows on a real disk
+- Hardware certification
+- Secure Boot
+- Production update/rollback quality on your machine
+
+Stop and cleanup
+----------------
+The try harness keeps a temporary disk until you stop it. Use Ctrl+C in the
+harness terminal. It refuses host block devices and defaults VNC to localhost.

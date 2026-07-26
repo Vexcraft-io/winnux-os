@@ -50,6 +50,9 @@ class GraphicalSmokeDefinitionTest(unittest.TestCase):
         self.assertIn("WINNUX_GRAPHICAL_GREETER_OK", script)
         self.assertIn("WINNUX_GRAPHICAL_SESSION_FILE_OK", script)
         self.assertIn("WINNUX_GRAPHICAL_DISPLAY_MANAGER_OK", script)
+        self.assertIn("WINNUX_DESKTOP_SESSION_OK", script)
+        self.assertIn("WINNUX_WELCOME_INSTALLED_OK", script)
+        self.assertIn("plasmashell", script)
         self.assertIn("systemctl --no-block poweroff", script)
         self.assertIn("set -eu", script)
 
@@ -145,6 +148,10 @@ class GraphicalSmokeDefinitionTest(unittest.TestCase):
                 + harness.MARKER_DISPLAY_MANAGER
                 + b"\n"
                 + harness.MARKER_GREETER
+                + b"\n"
+                + harness.MARKER_DESKTOP
+                + b"\n"
+                + harness.MARKER_WELCOME
                 + b"\n"
                 + harness.SYSTEMD_POWEROFF_MARKER
                 + b"\n"

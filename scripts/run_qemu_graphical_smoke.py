@@ -37,6 +37,8 @@ MARKER_DISPLAY_MANAGER = (
     b"WINNUX_GRAPHICAL_DISPLAY_MANAGER_OK release=0.1 class=developer-preview"
 )
 MARKER_GREETER = b"WINNUX_GRAPHICAL_GREETER_OK release=0.1 class=developer-preview"
+MARKER_DESKTOP = b"WINNUX_DESKTOP_SESSION_OK release=0.1 class=developer-preview"
+MARKER_WELCOME = b"WINNUX_WELCOME_INSTALLED_OK release=0.1 class=developer-preview"
 SYSTEMD_POWEROFF_MARKER = b"systemd-shutdown[1]: Powering off."
 ACPI_S5_MARKER = b"ACPI: PM: Preparing to enter system sleep state S5"
 MAX_SERIAL_LOG_BYTES = 16 * 1024 * 1024
@@ -217,6 +219,8 @@ def require_serial_evidence(serial_log: Path) -> None:
         "session_file": serial_data.find(MARKER_SESSION_FILE),
         "display_manager": serial_data.find(MARKER_DISPLAY_MANAGER),
         "greeter": serial_data.find(MARKER_GREETER),
+        "desktop": serial_data.find(MARKER_DESKTOP),
+        "welcome": serial_data.find(MARKER_WELCOME),
         "poweroff": serial_data.find(SYSTEMD_POWEROFF_MARKER),
         "s5": serial_data.find(ACPI_S5_MARKER),
     }
@@ -228,11 +232,13 @@ def require_serial_evidence(serial_log: Path) -> None:
         positions["session_file"]
         < positions["display_manager"]
         < positions["greeter"]
+        < positions["desktop"]
+        < positions["welcome"]
         < positions["poweroff"]
         < positions["s5"]
     ):
         raise GraphicalSmokeError(
-            "serial log does not prove ordered graphical greeter markers and ACPI S5"
+            "serial log does not prove ordered greeter, desktop session, and ACPI S5"
         )
 
 
@@ -344,6 +350,8 @@ def run_graphical_smoke(
         "graphical_session_file_marker": False,
         "graphical_display_manager_marker": False,
         "graphical_greeter_marker": False,
+        "desktop_session_marker": False,
+        "welcome_installed_marker": False,
         "controlled_shutdown": False,
         "full_plasma_desktop_verified": False,
         "panel_layout_verified": False,
@@ -429,6 +437,10 @@ def run_graphical_smoke(
             result["graphical_session_file_marker"] = True
             result["graphical_display_manager_marker"] = True
             result["graphical_greeter_marker"] = True
+            result["desktop_session_marker"] = True
+            result["welcome_installed_marker"] = True
+            # Desktop session marker proves plasmashell for the trial user, not panel art.
+            result["full_plasma_desktop_verified"] = False
             result["controlled_shutdown"] = True
             result["status"] = "passed"
         except GraphicalSmokeError as error:
@@ -474,7 +486,7 @@ def parse_arguments(arguments: list[str]) -> argparse.Namespace:
     )
     parser.add_argument("--evidence-directory", required=True, type=Path)
     parser.add_argument("--disk-timeout", type=float, default=1200)
-    parser.add_argument("--boot-timeout", type=float, default=300)
+    parser.add_argument("--boot-timeout", type=float, default=420)
     return parser.parse_args(arguments)
 
 
@@ -495,7 +507,7 @@ def main(arguments: list[str] | None = None) -> int:
     print(
         "QEMU_GRAPHICAL_SMOKE_PASS "
         f"image={result['image_reference']} evidence={options.evidence_directory} "
-        "scope=greeter-only"
+        "scope=greeter+desktop-session"
     )
     return 0
 
